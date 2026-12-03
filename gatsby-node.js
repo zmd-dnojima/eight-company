@@ -86,3 +86,13 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     })
   })
 }
+
+// テスト用サイト(ブランチ・プレビューのビルド)は検索に載せない。
+// CONTEXT は Netlify が入れる値。本番(production)のビルドには何も付けない。
+exports.onPostBuild = ({ reporter }) => {
+  if (!["branch-deploy", "deploy-preview"].includes(process.env.CONTEXT)) return
+
+  const fs = require("fs")
+  fs.appendFileSync(path.resolve("public/_headers"), "\n/*\n  X-Robots-Tag: noindex, nofollow\n")
+  reporter.info("テスト用ビルドのため noindex ヘッダーを追加しました")
+}
