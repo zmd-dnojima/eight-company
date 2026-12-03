@@ -18,3 +18,9 @@
 
 
 
+
+// 流れる写真は角丸にしない
+main div.swiperWrap .swiperloop img {
+    border-radius: 0;
+    display: block;
+}

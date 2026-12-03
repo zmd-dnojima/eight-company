@@ -3,11 +3,13 @@ import { graphql, Link } from "gatsby"
 import { useLocation } from "@reach/router"
 import queryString from 'query-string'
 import Layout from "../components/layout"
+import Breadcrumb from "../components/breadcrumb"
 import Seo from "../components/seo"
 import * as style from "../styles/articles.module.scss"
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import { microcmsImage } from "../utils/microcmsImage"
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -17,7 +19,7 @@ const Blog = (props) => {
     // 状態管理
     const [selectedTag, setSelectedTag] = useState("すべて");
     const [currentPage, setCurrentPage] = useState(1);
-    const postsPerPage = 10;
+    const postsPerPage = 12; // 3列でも2列でも端数が出ない件数
 
     // データ加工（重複を防ぎ、フィルタリングとページネーションを統合）
     const { filteredPosts, pageCount, allTags } = useMemo(() => {
@@ -42,11 +44,6 @@ const Blog = (props) => {
         return { filteredPosts: slicedPosts, pageCount, allTags: tags };
     }, [selectedTag, currentPage, props.data.allMicrocmsBlog.edges]);
 
-    const getShortText = (htmlContent, maxLength = 30) => {
-        const textOnly = htmlContent.replace(/<[^>]*>?/gm, '');
-        return textOnly.length <= maxLength ? textOnly : textOnly.substring(0, maxLength) + '...';
-    };
-    
     return (
         <Layout>
             <Seo title="株式会社エイトカンパニー" description="株式会社エイトカンパニー | 記事一覧ページです" />
@@ -56,7 +53,9 @@ const Blog = (props) => {
                         <div className={style.txtArea}><span>NEWS</span><br/>お知らせ&施工事例一覧</div>
                     </div>
                 </section>
+                <Breadcrumb items={[{ label: "お知らせ＆施工事例一覧" }]} />
 
+                <div className={style.listBackground}>
                 <div className={style.contentWrap}>
                     {/* タグボタンエリア */}
                     <div className={style.tagFilter}>
@@ -79,13 +78,12 @@ const Blog = (props) => {
                                     <div className={style.blogCard}>                            
                                         <div className={style.blogImgWrapper}>
                                             <div className={style.blogImgContent}>
-                                                <img src={novel.node.thumbnail.url} alt={novel.node.title} className={style.cardImg} />
+                                                <img src={microcmsImage(novel.node.thumbnail.url, 800)} alt={novel.node.title} className={style.cardImg} />
                                             </div>
                                         </div>
                                         <div className={style.blogTxtArea}>
-                                            <div className={style.blogTitle}>{novel.node.title}</div>
                                             <div className={style.blogDate}>{dayjs(novel.node.date).tz().format("YYYY年MM月DD日")}</div>
-                                            <div className={style.blogContent}>{getShortText(novel.node.content, 30)}</div>
+                                            <div className={style.blogTitle}>{novel.node.title}</div>
                                         </div>
                                     </div>
                                 </Link>
@@ -103,6 +101,7 @@ const Blog = (props) => {
                             </button>
                         ))}
                     </div>
+                </div>
                 </div>
             </div>
         </Layout>

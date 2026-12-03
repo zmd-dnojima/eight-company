@@ -1,0 +1,46 @@
+@import './variables.scss';
+
+.breadcrumb {
+  position: relative;
+  z-index: 2;
+  height: 0; // 帯を作らず、下の内容に重ねる
+
+  ol {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    margin: 0;
+    // 左端はヒーローの見出し(common.module.scss の .txtWrap)に揃える
+    padding: 8px 32px 8px max(32px, calc(50% - 608px));
+    list-style: none;
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  li {
+    display: flex;
+    gap: 8px;
+    margin-right: 8px;
+
+    &:last-child {
+      min-width: 0;
+
+      span[aria-current] {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: $base-color;
+      }
+    }
+  }
+
+  a { color: #333; }
+}
+
+.light {
+  a,
+  li:last-child span[aria-current],
+  li { color: #fff; }
+}

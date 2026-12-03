@@ -6,19 +6,19 @@
 // 共通
 
 .subVisual {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/service/hero.jpg');
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
+    --hero: url('../images/service/hero.jpg');
 }
 
 .serviceSection {
-  padding: 80px 20px;
-  background-color: #fff;
-  background-image:
-  linear-gradient(rgba(243, 243, 243, 0.5) 1px, transparent 1px),
-  linear-gradient(90deg, rgba(243, 243, 243, 0.5) 1px, transparent 1px);
-  background-size: 32px 32px;
+  // 部門ごとの背景:工事部はAREA、メンテナンス部はFLOWと同じ色
+  .department {
+    padding: 80px 20px;
+    @media (max-width: $break-s) {
+      padding: 50px 15px;
+    }
+  }
+  .department:nth-child(1) { background-color: #f4f4f4; }
+  .department:nth-child(2) { background-color: #ffffff; }
 
   .serviceTitle {
     text-align: center;
@@ -34,14 +34,38 @@
     
   }
 
-  h2 {
-      font-size: 24px;
+  // 部門のカテゴリタイトル
+  .deptTitle {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: $base-color;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    margin: 0 0 50px;
+
+    span {
+      display: block;
+      font-family: $enFont;
+      font-size: 14px;
+      color: $active-color;
+      letter-spacing: 0.2em;
+      margin-bottom: 6px;
+    }
+
+    &::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 3px;
+      margin: 16px auto 0;
       background: $base-color;
-      color: #fff;
-      padding: 0.4rem 0.6rem;
-      @media(max-width: $break-s) { 
-          font-size: 20px;
-      }
+    }
+
+    @media (max-width: $break-s) {
+      font-size: 22px;
+      margin-bottom: 32px;
+    }
   }
 
   // 中央寄せコンテナ
@@ -62,6 +86,10 @@
     gap: 45px;
     margin-bottom: 50px;
   }
+}
+
+.department:not(:last-child) .serviceGridList {
+  margin-bottom: 0;
 }
 
 // 1行（写真＋テキスト）の並びとPC用レイアウト
@@ -166,7 +194,7 @@
     font-weight: bold;
     font-size: 15px;
     padding: 14px 40px;
-    border-radius: 6px;
+    border-radius: $radius;
     box-shadow: 0 4px 15px rgba(26, 37, 116, 0.2);
     transition: background-color 0.2s, transform 0.2s;
 
@@ -341,7 +369,7 @@
 .flowCard {
   width: 100%;
   background-color: #ffffff;
-  border-radius: 8px;
+  border-radius: $radius;
   padding: 30px 40px;
   box-sizing: border-box;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); // 柔らかい影
@@ -445,4 +473,51 @@
 .flowArrowIcon {
   font-size: 16px;
   color: #1a2574; // 線に合わせてネイビーに
+}
+
+
+// 相談の案内:青ベタの箱にして目立たせる
+.serviceSection .serviceBottomLead {
+  background: $base-color;
+  border-radius: $radius;
+  padding: 48px 24px;
+  gap: 24px;
+  box-shadow: 0 12px 32px rgba($base-color, 0.3);
+
+  @media (max-width: $break-s) {
+    padding: 36px 20px;
+  }
+
+  .leadText {
+    color: #fff;
+    font-size: 26px;
+    line-height: 1.6;
+    margin: 0;
+
+    @media (max-width: $break-s) {
+      font-size: 19px;
+    }
+
+    span { display: inline-block; }
+  }
+
+  .leadButton {
+    background: #fff;
+    color: $base-color;
+    font-size: 18px;
+    padding: 18px 64px;
+
+    &:hover {
+      background: #eaf4fb;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: $break-s) {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 16px;
+    }
+  }
+
+  .leadIcon { font-size: 18px; }
 }

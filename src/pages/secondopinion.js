@@ -28,6 +28,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { Accordion } from 'react-bootstrap';
 
 import Layout from "../components/layout"
+import Breadcrumb from "../components/breadcrumb"
 import Seo from "../components/seo"
 
 import * as style from "../styles/secondopinion.module.scss"  
@@ -59,13 +60,15 @@ const AboutUs = (props) => {
                         <div className={style.txtArea}><span>SECOND OPINION SERVICE</span><br/>ハウスメーカー等で<br/>外構をご検討中の皆様へ</div>
                     </div>
                 </section>
+                <Breadcrumb items={[{ label: "セカンドオピニオン" }]} />
 
                 {/* ── 導入セクション ── */}
                 <section className={style.introSection}>
                 <div className={style.introContainer}>
                     <div className={style.introText}>
-                        <h1 className={style.introHeading}>
-                            その外構のお見積もり、<br /><span className={style.introHighlight}>プロが無料で読み解きます。</span>
+                        <h1 className={style.leadHeading}>
+                            その外構のお見積もり、
+                            <span className={style.pointsCountWrap}>プロが無料で読み解きます。</span>
                         </h1>
             
                         <h2 className={style.introSubheading}>

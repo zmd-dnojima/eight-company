@@ -63,6 +63,10 @@ const Header = () => {
               <FontAwesomeIcon icon={faEnvelope} size="1x" />
               <span>お問い合わせ</span>
             </Link>
+            <Link to="/recruit" className={`${style.hdr_btn} ${style.btn_recruit}`}>
+              <FontAwesomeIcon icon={faUser} size="1x" />
+              <span>採用情報</span>
+            </Link>
           </div>
           
         </div>

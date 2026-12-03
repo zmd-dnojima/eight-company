@@ -24,7 +24,7 @@ import timezone from "dayjs/plugin/timezone";
 
 //fontswesome
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronRight, faPhone,faPlus } from "@fortawesome/free-solid-svg-icons"
+import { faChevronRight, faPhone,faPlus,faStar } from "@fortawesome/free-solid-svg-icons"
 import { faEnvelope,faUser } from "@fortawesome/free-regular-svg-icons"
 import { faLine, faInstagram } from "@fortawesome/free-brands-svg-icons"
 
@@ -39,18 +39,15 @@ import Layout from "../components/layout"
 import Seo from "../components/seo"
 import Loader from "../components/loader"
 import SwiperLoop from "../components/swiperloop"
+import Worries from "../components/worries"
 import * as style from "../styles/index.module.scss"  
+import { microcmsImage } from "../utils/microcmsImage"
 
-import person1 from "../images/pw_1.png"
-import person2 from "../images/pw_2.png"
-import person3 from "../images/pw_3.png"
-import person4 from "../images/pw_4.png"
 
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.tz.setDefault("Asia/Tokyo");
-const worryText = "お悩み";
 
 const faqList = [
     {
@@ -74,6 +71,15 @@ const faqList = [
         a: "土地の広さやエクステリア商品の有無等お客様のご要望に応じて価格が変わりますので、まずはお気軽にご相談ください。詳細なお見積りをお作りします。"
     }
 ];
+const uspList = [
+    { title: "施工実績", text: "職人歴14年累計200件以上工事実績。『世代を超えて家族の笑顔が続く住まいに』をモットーに、豊富な知識と高品質でリピート多数。" },
+    { title: "適正価格×高品質施工", text: "設計から施工まで自社で対応。無駄な中間コストを抑えながら代表自ら現場を管理し品質をチェック。" },
+    { title: "エクステリアプランナー", text: "現場を知る代表だからできる提案。使いやすさ、生活導線、メンテナンス性まで考慮。世代を超えて家族が笑顔でいつづけられる為に。" },
+    { title: "イレギュラー対応力", text: "出来ない事を考えるのではなく、できる方法を考え美しさと耐久性を両立。" },
+    { title: "地域密着の安心対応", text: "一件一件丁寧に施工、施工後も安心してお付き合い可能。施工前にはご近隣の方へのご挨拶へ伺います。" },
+    { title: "外構+メンテナンスのトータル対応", text: "外構工事だけでなく、住まい全体を綺麗に保つお手伝いが可能。" },
+];
+
 const Index = (props) => {
     const location = useLocation()
     const rootPath = `${__PATH_PREFIX__}/`
@@ -131,12 +137,12 @@ const Index = (props) => {
                             singleBlog.map((novel, index) =>(
                                 <Link to={`/blog/${novel.node.blogId}`} key={index}>
                                     <div className={style.blogCard}>                            
-                                        <div className={style.blogImgWrapper}><div className={style.blogImgContent}><img src={novel.node.thumbnail.url} alt="card-image" className={style.cardImg} /></div></div>
+                                        <div className={style.blogImgWrapper}><div className={style.blogImgContent}><img src={microcmsImage(novel.node.thumbnail.url, 600)} alt="card-image" className={style.cardImg} /></div></div>
                                         <div className={style.blogDate}> {`${dayjs(novel.node.date).tz().format("YYYY年MM月DD日")}`}</div>
                                         {/* <div className={style.blogTags}>{novel.node.tags && novel.node.tags.map((tag) => (<span key={tag.id}>{tag.name}</span>))}</div>   */}
                                         <div className={style.blogTitle}>{novel.node.title}</div>
                                     </div>
-                                    <div className={style.blogButton}>もっと見る</div>
+                                    <div className={style.blogButton}><FontAwesomeIcon icon={faChevronRight} title="もっと見る" /></div>
                                 </Link>
                             ))
                         }
@@ -167,139 +173,66 @@ const Index = (props) => {
 
               
                 <section className={style.featuresSection}>
-                <div className={style.featuresGrid}>
-
-                    <div className={style.featureCard}>
-                    <p className={style.featureStars}>★★★★★</p>
-                    <h3 className={style.featureTitle}>施工実績</h3>
-                    <p className={style.featureText}>職人歴14年累計200件以上工事実績。『世代を超えて家族の笑顔が続く住まいに』をモットーに、豊富な知識と高品質でリピート多数。</p>
+                    <div className={style.uspBand}>
+                        <div className={style.uspMedia}>
+                            <div className={style.uspImgMain}>
+                                <StaticImage src="../images/about-2.jpg" alt="外構工事の施工風景" />
+                            </div>
+                            <div className={style.uspImgSub}>
+                                <StaticImage src="../images/about-1.jpg" alt="笑顔で話すエイトカンパニーのスタッフ" />
+                            </div>
+                        </div>
+                        <div className={style.uspBody}>
+                            <ul className={style.uspTitles}>
+                                {uspList.map((item) => (
+                                    <li key={item.title}>
+                                        <div className={style.uspTitle}>
+                                            <FontAwesomeIcon icon={faStar} className={style.uspStar} />
+                                            {item.title}
+                                        </div>
+                                        <p className={style.uspText}>{item.text}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                            <Link to="/aboutus/" className={style.uspButton}>
+                                私たちについて
+                                <FontAwesomeIcon icon={faChevronRight} />
+                            </Link>
+                        </div>
                     </div>
-
-                    <div className={style.featureCard}>
-                    <p className={style.featureStars}>★★★★★</p>
-                    <h3 className={style.featureTitle}>適正価格×高品質施工</h3>
-                    <p className={style.featureText}>設計から施工まで自社で対応。無駄な中間コストを抑えながら代表自ら現場を管理し品質をチェック。</p>
-                    </div>
-
-                    <div className={style.featureCard}>
-                    <p className={style.featureStars}>★★★★★</p>
-                    <h3 className={style.featureTitle}>エクステリアプランナー</h3>
-                    <p className={style.featureText}>現場を知る代表だからできる提案。使いやすさ、生活導線、メンテナンス性まで考慮。世代を超えて家族が笑顔でいつづけられる為に。</p>
-                    </div>
-
-                    <div className={style.featureCard}>
-                    <p className={style.featureStars}>★★★★★</p>
-                    <h3 className={style.featureTitle}>イレギュラー対応力</h3>
-                    <p className={style.featureText}>出来ない事を考えるのではなく、できる方法を考え美しさと耐久性を両立。</p>
-                    </div>
-
-                    <div className={style.featureCard}>
-                    <p className={style.featureStars}>★★★★★</p>
-                    <h3 className={style.featureTitle}>地域密着の安心対応</h3>
-                    <p className={style.featureText}>一件一件丁寧に施工、施工後も安心してお付き合い可能。施工前にはご近隣の方へのご挨拶へ伺います。</p>
-                    </div>
-
-                    <div className={style.featureCard}>
-                    <p className={style.featureStars}>★★★★★</p>
-                    <h3 className={style.featureTitle}>外構+メンテナンスのトータル対応</h3>
-                    <p className={style.featureText}>外構工事だけでなく、住まい全体を綺麗に保つお手伝いが可能。</p>
-                    </div>
-
-                </div>
                 </section>
 
                 <SwiperLoop />
                 
-                <section className={style.worriesSection}>
- 
-                <h2 className={style.worriesTitle}>
-                    こんな
-                    <div className={style.worriesTitleAccent}>
-                        {worryText.split("").map((char, index) => (
-                        <span key={index}>
-                            {char}
-                        </span>
-                        ))}
-                    </div>
-                    ありませんか？
-                </h2>
-            
-                <div className={`${style.worriesRow} ${style.worriesRowRight}`}>
-                    <div className={style.worriesContent}>
-                    <div className={style.worriesBubbles}>
-                    <p className={style.worriesBubble}>家を建てたけど外構はドコに頼めばいいのか分からない</p>
-                    <p className={style.worriesBubble}>駐車しやすく使いやすい外構にしたい</p>
-                    <p className={style.worriesBubble}>予算内で理想の外構ができるか不安</p>
-                    </div>
-                    <img src={person1} alt="" className={style.worriesPerson} />
-                    </div>
-                </div>
-            
-                {/* 行2：左寄せ */}
-                <div className={`${style.worriesRow} ${style.worriesRowLeft}`}>
-                    <div className={style.worriesContent}>
-                    <img src={person2} alt="" className={style.worriesPerson} />
-                    <div className={style.worriesBubbles}>
-                    <p className={style.worriesBubble}>外からの視線が気になるダサくはしたくないけど、やりすぎも避けたい</p>
-                    <p className={style.worriesBubble}>家に合う落ち着いた外構にしたい</p>
-                    </div>
-                    </div>
-                </div>
-            
-                {/* 行3：右寄せ */}
-                <div className={`${style.worriesRow} ${style.worriesRowRight}`}>
-                    <div className={style.worriesContent}>
-                    <div className={style.worriesBubbles}>
-                    <p className={style.worriesBubble}>子どもが免許取得し駐車スペースが足りなくなった</p>
-                    <p className={style.worriesBubble}>雑草やメンテナンスの手間を減らしたい</p>
-                    </div>
-                    <img src={person3} alt="" className={style.worriesPerson} />
-                    </div>
-                </div>
-            
-                {/* 行4：左寄せ */}
-                <div className={`${style.worriesRow} ${style.worriesRowLeft}`}>
-                    <div className={style.worriesContent}>
-                    <img src={person4} alt="" className={style.worriesPerson} />
-                    <div className={style.worriesBubbles}>
-                    <p className={style.worriesBubble}>住んでから「こうしておけばよかった」と後悔したくない</p>
-                    <p className={style.worriesBubble}>相談できず、いわれるがままに進んでしまった</p>
-                    <p className={style.worriesBubble}>こんな小さな仕事でも対応してくれるかな</p>
-                    </div>
-                    </div>
-                </div>
-            
-                {/* 締めコピー */}
-                <div className={style.worriesClosing}>
-                    <p>
-                    <span className={style.worriesClosingAccent}>その悩みエイトカンパニーが解決します！</span>
-                    </p>
-                </div>
-            
-                </section>
+                <Worries />
 
 
                 <section className={style.aboutServiceSection}>
                     <div className={style.cardContainer}>
                         
-                        {/* 左側：私たちについて */}
-                        <div className={style.infoCard}>
-                            <h3 className={style.cardTitle}><span>ABOUT US</span>私たちについて</h3>
-                            <p className={style.cardText}>
-                                私たちは山梨県全域で外構・エクステリア工事を承っている専門会社です。
-                            </p>
-                            <Link to="/aboutus/" className={style.cardButton}>
-                                <span>ABOUT US</span>
-                                <FontAwesomeIcon icon={faChevronRight} className={style.btnIcon} />
-                            </Link>
-                        </div>
-
-                        {/* 右側：事業・サービス紹介 */}
+                        {/* 事業・サービス紹介 */}
                         <div className={style.infoCard}>
                             <h3 className={style.cardTitle}><span>SERVICE</span>事業・サービス紹介</h3>
                             <p className={style.cardText}>
                                 その他お外のことならなんでもご相談ください。
                             </p>
+                            <ul className={style.serviceList}>
+                                <li>
+                                    <StaticImage src="../images/service/p1.jpg" alt="外構・エクステリア工事の施工例" aspectRatio={3 / 2} />
+                                    <h4>外構・エクステリア工事</h4>
+                                    <p>新築外構、カーポート、フェンス、ウッドデッキなど、設計施工を一式でお受けします。</p>
+                                </li>
+                                <li>
+                                    <StaticImage src="../images/service/p3.jpg" alt="小規模工事の施工例" aspectRatio={3 / 2} />
+                                    <h4>小規模工事・部分工事</h4>
+                                    <p>カーポートだけ、ブロック積だけ、部分補修だけの小さな工事もご相談ください。</p>
+                                </li>
+                                <li>
+                                    <StaticImage src="../images/service/p5.jpg" alt="お庭の管理の様子" aspectRatio={3 / 2} />
+                                    <h4>お庭の管理・外構洗浄</h4>
+                                    <p>植木の剪定や草刈り、外壁や窓ガラスの洗浄まで、外まわりをきれいに保ちます。</p>
+                                </li>
+                            </ul>
                             <Link to="/service/" className={style.cardButton}>
                                 <span>SERVICE</span>
                                 <FontAwesomeIcon icon={faChevronRight} className={style.btnIcon} />

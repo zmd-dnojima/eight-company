@@ -34,10 +34,10 @@ const SwiperLoop = (props) => {
             <Swiper
                 modules={[Autoplay, FreeMode]}
                 loop={true}
-                slidesPerView={4}
+                slidesPerView={1.5}
                 spaceBetween={0}
                 breakpoints={{
-                768: { slidesPerView: 6, spaceBetween: 0 },
+                769: { slidesPerView: 4, spaceBetween: 0 },
                 }}
                 freeMode={{
                 enabled: true,
@@ -48,7 +48,7 @@ const SwiperLoop = (props) => {
                 disableOnInteraction: false,
                 pauseOnMouseEnter: false,
                 }}
-                speed={5000}
+                speed={6700}
                 allowTouchMove={false}
                 className={style.swiperloop}
             >

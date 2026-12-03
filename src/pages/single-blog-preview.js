@@ -4,6 +4,9 @@ import Layout from "../components/layout"
 import Seo from "../components/seo"
 import * as style from "../styles/single.module.scss"
 import { Link } from "gatsby"
+import { microcmsImage, microcmsContent } from "../utils/microcmsImage"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faChevronRight } from "@fortawesome/free-solid-svg-icons"
 
 const SingleBlogPreview = () => {
     const [blog, setBlog] = useState(null)
@@ -42,23 +45,26 @@ const SingleBlogPreview = () => {
         <Layout>
             <Seo title={`【プレビュー】${blog.title}`} description={blog.title} /> 
             <div className={style.subHeader}></div>
-            {blog.thumbnail && (
-                <div className={style.mainThumbnail}>
-                    <img src={blog.thumbnail.url} alt={blog.title} />
-                </div>
-            )}
             <div className={style.singlePage}>
                 <div className={style.subContent}>
+                    {/* タイトル〜サムネイルはグレー背景 */}
+                    <div className={style.articleHead}>
                     <h1 className={style.title}>{blog.title}</h1>   
                     {blog.date && (
                         <div className={style.blogDate}>
                             {`${blog.date.substring(0, blog.date.indexOf("T"))}`}
                         </div>
                     )}
-                    <div className={style.contentInner} dangerouslySetInnerHTML={{ __html: blog.content }} />  
-                    <div className={style.backButton}>
-                        <Link to={"/articles/"}>新着情報一覧へ</Link>
+                    {blog.thumbnail && (
+                        <div className={style.thumbnail}>
+                            <img src={microcmsImage(blog.thumbnail.url, 1600)} alt={blog.title} />
+                        </div>
+                    )}
                     </div>
+                    <div className={style.contentInner} dangerouslySetInnerHTML={{ __html: microcmsContent(blog.content) }} />  
+                    <Link to="/articles/" className={style.backLink}>
+                        <span>戻る</span><FontAwesomeIcon icon={faChevronRight} className={style.backIcon} />
+                    </Link>
                 </div>
             </div>
         </Layout>

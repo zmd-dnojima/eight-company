@@ -3,10 +3,7 @@
 @import './common.module.scss';
 
 .subVisual {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/secondopinion/hero.jpg');
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
+    --hero: url('../images/secondopinion/hero.jpg');
 }
 
 // ── 導入セクション ──────────────────────────────
@@ -19,8 +16,6 @@
   display: flex;
   align-items: center;
   gap: 60px;
-  max-width: 1100px;
-  margin: 0 auto;
  
   @media (max-width: $break-s) {
     flex-direction: column;
@@ -37,13 +32,12 @@
 }
  
 .introImage {
-  flex: 1;
-  max-width: 320px;
-  width: 100%;
+  flex: 0 0 30%;
  
   @media (max-width: $break-s) {
     order: 1;
-    max-width: 240px;
+    flex: 0 0 auto;
+    width: 240px;
   }
 }
  
@@ -93,7 +87,7 @@
   font-size: 14px;
   font-weight: 700;
   padding: 14px 28px;
-  border-radius: 4px;
+  border-radius: $radius;
   text-decoration: none;
   transition: opacity 0.2s;
  
@@ -112,8 +106,7 @@
 }
  
 .pointsContainer {
-  max-width: 900px;
-  margin: 0 auto;
+  width: 100%;
 }
  
 .pointsHeading {
@@ -247,8 +240,6 @@
 .compareSection {
   padding: 5rem 1.4rem;
   box-sizing: border-box;
-  max-width: 1100px;
-  margin: 0 auto;
 }
  
 .compareHeading {
@@ -260,9 +251,6 @@
   margin: 0 0 3.5rem;
   border-top: 2px solid $base2-color;
   border-bottom: 2px solid $base2-color;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
  
   span {
     color: $base2-color;
@@ -343,7 +331,7 @@
 .priceCard {
   flex: 1;
   background-color: #f0f0f0;
-  border-radius: 4px;
+  border-radius: $radius;
   padding: 24px 20px;
   box-sizing: border-box;
 }
@@ -377,7 +365,7 @@
  
 .priceCardMargin {
   background-color: #fff;
-  border-radius: 4px;
+  border-radius: $radius;
   text-align: center;
   padding: 14px 10px;
   margin-bottom: 20px;
@@ -419,7 +407,7 @@
     color: #333333;
     background: #fff;
     padding: 8px;
-    border-radius: 4px;
+    border-radius: $radius;
     .priceCardHighlight & {
       color: $base2-color;
       background: rgba($color: $base2-color, $alpha: 0.1);
@@ -566,7 +554,7 @@
 .pointBox {
   width: auto;
   border: 2px solid $red-color;
-  border-radius: 4px;
+  border-radius: $radius;
   text-align: center;
   padding: 32px 40px 20px;
   position: relative;
@@ -591,7 +579,7 @@
   font-family: $enFont;
   letter-spacing: 0.08em;
   padding: 4px 20px;
-  border-radius: 999px;
+  border-radius: $radius;
 }
  
 // COMPARE4: 予算カード
@@ -608,7 +596,7 @@
 .budgetCard {
   flex: 1;
   background-color: #e0e0e0;
-  border-radius: 4px;
+  border-radius: $radius;
   text-align: center;
   padding: 20px;
   box-sizing: border-box;
@@ -640,7 +628,7 @@
  
 .budgetCardValueWrap {
   background-color: #fff;
-  border-radius: 4px;
+  border-radius: $radius;
   padding: 12px 10px;
 }
  
@@ -673,17 +661,15 @@
   font-size: 20px;
   font-weight: 700;
   padding: 20px 0;
-  margin: 0 auto 3rem;
+  margin: 0 0 3rem;
   border-top: 3px solid $base2-color;
   border-bottom: 3px solid $base2-color;
-  max-width: 400px;
 }
  
 .caseCard {
-  max-width: 900px;
-  margin: 0 auto 2rem;
+  margin: 0 0 2rem;
   background-color: #fff;
-  border-radius: 4px;
+  border-radius: $radius;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
@@ -717,7 +703,7 @@
   font-family: $enFont;
   font-weight: 700;
   padding: 4px 16px;
-  border-radius: 999px;
+  border-radius: $radius;
 }
  
 .caseCardBody {
@@ -756,7 +742,7 @@
  
 .caseAnswerBox {
   border: 1px solid $red-color;
-  border-radius: 4px;
+  border-radius: $radius;
   padding: 16px 20px;
   margin-bottom: 20px;
  
@@ -786,7 +772,7 @@
 .caseResultBox {
   position: relative;
   background-color: #dbe7f5;
-  border-radius: 4px;
+  border-radius: $radius;
   padding: 20px 24px;
   display: flex;
   align-items: center;
@@ -852,10 +838,8 @@
 }
  
 .ctaBox {
-  max-width: 500px;
-  margin: 0 auto;
   background-color: #fff;
-  border-radius: 4px;
+  border-radius: $radius;
   display: flex;
   align-items: stretch;
  
@@ -899,7 +883,7 @@
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 $radius $radius 0;
   transition: opacity 0.2s;
  
   &:hover {
@@ -907,8 +891,252 @@
   }
  
   @media (max-width: $break-s) {
-    border-radius: 0 0 4px 4px;
+    border-radius: 0 0 $radius $radius;
     padding: 16px;
   }
 }
  
+
+// 角丸の統一
+.compareLabel { border-radius: $radius; }
+.caseCard { overflow: hidden; }
+
+// ── トップページに合わせる:余白・文字の大きさ(横幅は画面いっぱい) ──
+$section-y: 64px;
+$section-y-sp: 48px;
+$section-x: 20px;
+$heading-gap: 32px;
+
+.introSection,
+.pointsSection,
+.compareSection,
+.caseSection,
+.ctaSection {
+  padding: $section-y $section-x;
+
+  @media (max-width: $break-s) {
+    padding: $section-y-sp $section-x;
+  }
+}
+
+// 見出し
+.introHeading,
+.pointsHeading,
+.compareHeading,
+.caseHeading,
+.ctaHeading {
+  font-size: 20px;
+}
+
+.pointsHeading,
+.compareHeading,
+.caseHeading,
+.ctaHeading {
+  margin: 0 0 $heading-gap;
+}
+
+.introHighlight {
+  font-size: 28px;
+
+  @media (max-width: $break-s) {
+    font-size: 22px;
+  }
+}
+
+// 本文
+.introSubheading,
+.introParagraph,
+.introNote,
+.pointsIntro,
+.pointDesc,
+.compareText,
+.caseSection .caseRow p,
+.caseSection .caseAnswerBox p:not(.caseAnswerLabel),
+.caseSection .caseResultBox p {
+  font-size: 15px;
+  line-height: 1.8;
+
+  @media (max-width: $break-s) {
+    font-size: 14px;
+  }
+}
+
+// ブロック同士の間隔
+.pointsIntro,
+.pointsList { margin-bottom: $heading-gap; }
+.pointsArrow { margin-bottom: $heading-gap; }
+
+.compareBlock {
+  margin-bottom: $section-y;
+
+  @media (max-width: $break-s) {
+    margin-bottom: $section-y-sp;
+  }
+}
+.compareBlock:last-child { margin-bottom: 0; }
+.caseCard:last-child { margin-bottom: 0; }
+
+// 本文の幅はトップページと同じ960px(左右の余白で調整)
+.introSection,
+.pointsSection,
+.compareSection,
+.caseSection,
+.ctaSection {
+  padding-left: #{"max(20px, calc(50% - 480px))"};
+  padding-right: #{"max(20px, calc(50% - 480px))"};
+}
+
+// 導入部:要素ごとの間隔を広くし、ボタンを目立たせる
+.introSection {
+  padding-top: 80px;
+  padding-bottom: 80px;
+
+  .introHeading { margin-bottom: 40px; }
+  .introSubheading { margin: 0 0 24px; }
+  .introParagraph { margin: 0 0 32px; line-height: 2; }
+  .introNote { margin: 0 0 24px; font-weight: 700; }
+
+  .ctaButton {
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 44px;
+    // お問い合わせボタンと同じ青のグラデーション
+    background: linear-gradient(135deg, #2ea7e0 0%, #35518f 100%);
+    font-size: 18px;
+    box-shadow: 0 10px 24px rgba($base-color, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    svg { font-size: 20px; }
+
+    &:hover {
+      color: #fff;
+      opacity: 1;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba($base-color, 0.4);
+    }
+  }
+
+  @media (max-width: $break-s) {
+    padding-top: 56px;
+    padding-bottom: 56px;
+
+    .introContainer { gap: 40px; }
+    .introHeading { margin-bottom: 32px; }
+
+    .ctaButton {
+      display: flex;
+      padding: 18px 12px;
+      font-size: 15px;
+    }
+  }
+}
+
+// 導入部のイラストを大きくして文章に少し重ねる(文字は常に手前)
+@media (min-width: $break-s + 1px) {
+  .introSection {
+    overflow: hidden;
+
+    .introContainer { gap: 0; }
+
+    .introText {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 66%;
+      // 画像に重なる文字は白いふちで浮かせる
+      p, h2 { text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 0 12px #fff; }
+    }
+
+    .introImage {
+      flex: 0 0 52%;
+      margin-left: -18%;
+      pointer-events: none;
+      // 文章に重なる左側は薄くして読みやすさを保つ
+      -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.1) 32%, #000 52%);
+      mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.1) 32%, #000 52%);
+    }
+  }
+}
+
+@media (max-width: $break-s) {
+  .introSection .introImage { width: 100%; }
+}
+
+// 5つのポイント:見出しを大きく、上下の余白を広く
+.pointsSection {
+  padding-top: 112px;
+  padding-bottom: 112px;
+
+  .pointsHeading {
+    font-size: 30px;
+    margin-bottom: 48px;
+  }
+  .pointsCountWrap {
+    margin-top: 8px;
+    font-size: 40px;
+  }
+  .pointsCount {
+    font-size: 120px;
+    -webkit-text-stroke-width: 3px;
+    text-shadow: 6px 6px 0 #8fb3dd;
+    margin-right: 6px;
+  }
+
+  @media (max-width: $break-s) {
+    padding-top: 72px;
+    padding-bottom: 72px;
+
+    .pointsHeading {
+      font-size: 21px;
+      margin-bottom: 32px;
+    }
+    .pointsCountWrap { font-size: 28px; }
+    .pointsCount { font-size: 88px; }
+  }
+}
+
+// COMPARE の青ベタ:PCでは本文が長くても正方形のまま
+@media (min-width: $break-s + 1px) {
+  .compareBlock .compareLabel {
+    width: 180px;
+    height: 180px;
+    align-self: flex-start;
+  }
+}
+
+// 導入部の見出し:「5つのポイント」と同じ体裁
+.introSection {
+  padding-top: 112px;
+  padding-bottom: 112px;
+
+  .leadHeading {
+    margin: 0 0 48px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .pointsCountWrap {
+    margin-top: 8px;
+    font-size: 40px;
+  }
+  @media (max-width: $break-s) {
+    padding-top: 72px;
+    padding-bottom: 72px;
+
+    .leadHeading {
+      margin-bottom: 32px;
+      font-size: 21px;
+    }
+    .pointsCountWrap { font-size: 22px; }
+  }
+}
+
+// 比較と事例集の見出しも「5つのポイント」と同じ大きさ
+.compareSection .compareHeading,
+.caseSection .caseHeading {
+  font-size: 30px;
+
+  @media (max-width: $break-s) {
+    font-size: 21px;
+  }
+}

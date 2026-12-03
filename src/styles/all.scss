@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Modak&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,700;1,500&display=swap');
 
 
 html {
@@ -58,10 +59,6 @@ a {
     text-decoration: none!important;
 }
 
-a:visited {
-    color: inherit;
-}
-
 ul {
     list-style-type: none;
     margin: 0;
@@ -101,4 +98,17 @@ button {
 .cap {
     font-size: rem(10);
     color: #666;
+}
+
+// 角丸の統一
+// 写真・バナー画像(アイコンやロゴの SVG は除く)
+main img:not([src*=".svg"]):not([src^="data:image/svg"]),
+footer img:not([src*=".svg"]):not([src^="data:image/svg"]) {
+  border-radius: $radius;
+}
+
+// FAQ(Bootstrap のアコーディオン)も同じ角丸にする
+.accordion [class*="item_faq"].accordion-item,
+.accordion [class*="item_faq"] .accordion-button {
+  border-radius: $radius !important;
 }

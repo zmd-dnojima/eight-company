@@ -1,5 +1,6 @@
 import * as React from "react"
 import Layout from "../components/layout"
+import Breadcrumb from "../components/breadcrumb"
 import Seo from "../components/seo"
 import {HashLink} from 'react-router-hash-link'
 import DummyForm from "../components/dummyForm"
@@ -12,6 +13,7 @@ const Contact = () => {
             <div className={style.subHeader}>
                 <p>お問い合わせ</p>
             </div>
+            <Breadcrumb items={[{ label: "お問い合わせ" }]} />
             <DummyForm/>
             
         </Layout>

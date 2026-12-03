@@ -19,6 +19,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { Accordion } from 'react-bootstrap';
 
 import Layout from "../components/layout"
+import Breadcrumb from "../components/breadcrumb"
 import Seo from "../components/seo"
 import Loader from "../components/loader"
 import SwiperLoop from "../components/swiperloop"
@@ -39,6 +40,7 @@ const AboutUs = (props) => {
                         <div className={style.txtArea}><span>ABOUT US</span><br/>私たちについて</div>
                     </div>
                 </section>
+                <Breadcrumb items={[{ label: "私たちについて" }]} />
 
                 <section className={style.greetingSection}>
                 <div className={style.greetingContainer}>
@@ -50,6 +52,7 @@ const AboutUs = (props) => {
                         </div>
 
                         <div className={style.greetingTextZone}>
+                            <div className={style.note}>
                             <p className={style.greetingParagraph}>
                                 株式会社エイトカンパニー代表の饗場です。<br/>
                                 私は外構工事の職人として長年現場に立ち、さまざまな工事に携わってきました。現場で経験を重ねる中で感じたのは、家の外観は印象や暮らしやすさを大きく左右する大切な仕事だということです。
@@ -65,6 +68,7 @@ const AboutUs = (props) => {
                             <p className={style.greetingParagraph}>
                                 外構工事や外周りのメンテナンスをご検討の際は、ぜひお気軽にご相談ください。
                             </p>
+                            </div>
                             
                             
                             {/* 署名エリア */}
@@ -76,6 +80,48 @@ const AboutUs = (props) => {
                 </div>
                 </section>
                 
+                <section className={style.featuresSection}>
+                <div className={style.featuresGrid}>
+
+                    <div className={style.featureCard}>
+                    <p className={style.featureStars}>★★★★★</p>
+                    <h3 className={style.featureTitle}>施工実績</h3>
+                    <p className={style.featureText}>職人歴14年累計200件以上工事実績。『世代を超えて家族の笑顔が続く住まいに』をモットーに、豊富な知識と高品質でリピート多数。</p>
+                    </div>
+
+                    <div className={style.featureCard}>
+                    <p className={style.featureStars}>★★★★★</p>
+                    <h3 className={style.featureTitle}>適正価格×高品質施工</h3>
+                    <p className={style.featureText}>設計から施工まで自社で対応。無駄な中間コストを抑えながら代表自ら現場を管理し品質をチェック。</p>
+                    </div>
+
+                    <div className={style.featureCard}>
+                    <p className={style.featureStars}>★★★★★</p>
+                    <h3 className={style.featureTitle}>エクステリアプランナー</h3>
+                    <p className={style.featureText}>現場を知る代表だからできる提案。使いやすさ、生活導線、メンテナンス性まで考慮。世代を超えて家族が笑顔でいつづけられる為に。</p>
+                    </div>
+
+                    <div className={style.featureCard}>
+                    <p className={style.featureStars}>★★★★★</p>
+                    <h3 className={style.featureTitle}>イレギュラー対応力</h3>
+                    <p className={style.featureText}>出来ない事を考えるのではなく、できる方法を考え美しさと耐久性を両立。</p>
+                    </div>
+
+                    <div className={style.featureCard}>
+                    <p className={style.featureStars}>★★★★★</p>
+                    <h3 className={style.featureTitle}>地域密着の安心対応</h3>
+                    <p className={style.featureText}>一件一件丁寧に施工、施工後も安心してお付き合い可能。施工前にはご近隣の方へのご挨拶へ伺います。</p>
+                    </div>
+
+                    <div className={style.featureCard}>
+                    <p className={style.featureStars}>★★★★★</p>
+                    <h3 className={style.featureTitle}>外構+メンテナンスのトータル対応</h3>
+                    <p className={style.featureText}>外構工事だけでなく、住まい全体を綺麗に保つお手伝いが可能。</p>
+                    </div>
+
+                </div>
+                </section>
+
                 <section className={style.overviewSection}>
                     <div className={style.overviewTitle}><span>OVERVIEW</span>会社概要</div>
 

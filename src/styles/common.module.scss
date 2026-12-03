@@ -27,17 +27,47 @@
 }
 
 
+// 画像は各ページで --hero に指定する
+// 1440pxより広い画面では画像を右に寄せ、左の青を伸ばす
+$hero-left: #{"max(0px, 100% - 1440px)"}; // 画像の左端
+
 .subVisual {
     position: relative;
     width: 100%;
-    aspect-ratio: 1200 / 500; 
-    max-width: 1440px;
-    margin: 0 auto;
+    height: #{"min(41.667vw, 600px)"};
+    background: rgb(6, 35, 60);
     @media (max-width: $break-s) {
-      aspect-ratio: 1200 / 700; 
+      height: 58.333vw;
     }
-    
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+    }
+
+    &::before {
+        width: #{"min(100%, 1440px)"};
+        background: var(--hero) right center / cover no-repeat;
+    }
+
+    // 青い透過グラデ。画像の左端では不透明にして継ぎ目を出さない
+    &::after {
+        left: 0;
+        background: linear-gradient(
+            to right,
+            rgb(6, 35, 60) calc(#{$hero-left}),
+            rgba(6, 35, 60, 0.7) calc(#{$hero-left} + #{"min(30vw, 432px)"}),
+            rgba(6, 35, 60, 0.25) calc(#{$hero-left} + #{"min(70vw, 1008px)"})
+        );
+    }
+
     .txtWrap {
+        position: relative;
+        z-index: 1;
         height: 100%;
         width: 100%;
         padding: 2rem;
@@ -113,7 +143,7 @@
     margin: 4rem auto;
     width: 200px;
     height: 60px;
-    border-radius: 0.2rem;
+    border-radius: $radius;
     border: 1px solid $base-color;
     color: $base-color;
 }
@@ -524,7 +554,7 @@
     padding: 4rem 40px;
     box-sizing: border-box;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    border-radius: 6px;
+    border-radius: $radius;
     
     // スマホ対応：縦並びにする
     @media (max-width: 768px) {
@@ -608,7 +638,7 @@
             font-size: 16px;
             padding: 14px 0;
             width: 80%; // ボックス内でのボタンの幅
-            border-radius: 6px; // 丸角カプセル型
+            border-radius: $radius; // 丸角カプセル型
             box-shadow: 0 4px 10px rgba(26, 37, 116, 0.2);
             transition: background-color 0.2s, transform 0.2s;
             
@@ -640,7 +670,7 @@
             font-size: 16px;
             padding: 14px 0;
             width: 80%; // ボックス内でのボタンの幅
-            border-radius: 6px; // 丸角カプセル型
+            border-radius: $radius; // 丸角カプセル型
             box-shadow: 0 4px 10px rgba(26, 37, 116, 0.2);
             transition: background-color 0.2s, transform 0.2s;
             border: 0px;
@@ -671,7 +701,7 @@
         display: block;
         width: 100%;
         overflow: hidden;
-        border-radius: 8px; // ほんのり角を丸くして今っぽいデザインに
+        border-radius: $radius; // ほんのり角を丸くして今っぽいデザインに
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); // 軽い影をつけて浮き立たせる
         transition: transform 0.3s ease, box-shadow 0.3s ease;
         border: 2px solid $base-color;
@@ -762,7 +792,12 @@
         position: fixed;
         height: 100%;
         width: 100%;
+        // 青地に薄い格子柄
         background-color: $base-color;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+        background-size: 24px 24px;
         top: 0;
         left: -100vw;
         transition: all 0.2s;
@@ -787,37 +822,64 @@
         align-items: center;
         justify-content: center;
         flex: 1;
-        gap: 8px;
-        padding: 2rem 20px 160px; // drawerBottom分の余白
+        gap: 0;
+        padding: 1rem 20px 24px;
     }
     
+    // ページへのリンクは上下の線だけ、左寄せ
     .drawerNavLink {
-        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        width: 100%;
+        min-height: 54px;
+        padding: 12px 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.4);
         color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
         text-decoration: none;
-        padding: 12px 20px;
-        transition: background 0.15s, color 0.15s;
-        
-        &:hover {
-            background: #f7f9fc;
-            color: $base-color;
+
+        // 隣り合う線を1本にする
+        & + & { border-top: 0; }
+
+        &:hover { color: #fff; }
+
+        svg {
+            margin-left: auto;
+            font-size: 11px;
         }
-        
+
+        // 今いるページ
         &.active {
+            background: transparent; // メニューボタン用の .active(白)を打ち消す
             color: $active-color;
-            font-weight: 600;
-            background: transparent;
+
+            // 文字の横の丸ポチ
+            span::before {
+                content: "";
+                display: inline-block;
+                width: 8px;
+                height: 8px;
+                margin-right: 10px;
+                border-radius: 50%;
+                background: $active-color;
+                vertical-align: middle;
+            }
         }
     }
-        
+
     // ---- ドロワー下部（お問い合わせ・SNS） ----
     .drawerBottom {
         position: relative;
         width: 100%;
-        padding: 16px 20px;
+        padding: 32px 20px 16px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 20px;
         z-index: 201;
     }
         
@@ -829,7 +891,7 @@
         gap: 8px;
         width: 100%;
         height: 44px;
-        border-radius: 999px;
+        border-radius: $radius;
         background: #fff;
         color: #333;
         font-size: 14px;
@@ -841,8 +903,9 @@
             opacity: 0.85;
         }
         
+        // 今いるページ
         &.selected {
-            opacity: 0.7;
+            box-shadow: 0 0 0 3px $active-color;
         }
     }
         
@@ -858,8 +921,8 @@
         justify-content: center;
         gap: 6px;
         flex: 1;
-        height: 40px;
-        border-radius: 999px;
+        height: 44px;
+        border-radius: $radius;
         font-size: 13px;
         font-weight: 600;
         text-decoration: none;
@@ -905,7 +968,7 @@
         justify-items: center;
         align-items: center;
         padding: 3rem 0;
-        border-radius: 0.4rem;
+        border-radius: $radius;
         
         .contactTxt {
             color: #fff;
@@ -928,7 +991,7 @@
             width: 300px;
             height: 60px;
             border: 2px solid #fff;
-            border-radius: 10px;
+            border-radius: $radius;
             color: #fff;
             font-size: rem(18);
             letter-spacing: .2rem;
@@ -980,7 +1043,7 @@ form div{
     }
     input {
         border: 1px solid #ddd;
-        border-radius: 6px;
+        border-radius: $radius;
         padding-left: 1em;
         padding-right: 1em;
         height: 48px;
@@ -994,7 +1057,7 @@ form div{
     }
     
     .required {
-        border-radius: 4px;
+        border-radius: $radius;
         margin-right: 8px;
         padding: .1rem 0;
         width: 48px;
@@ -1007,7 +1070,7 @@ form div{
     textarea {
         margin-top: 8px;
         border: 1px solid #ddd;
-        border-radius: 6px;
+        border-radius: $radius;
         height: 216px;
         flex: 1;
         width: 100%;
@@ -1016,7 +1079,7 @@ form div{
     }
 
     .contactButton {
-        border-radius: 6px;
+        border-radius: $radius;
         margin-top: 32px;
         margin-left: auto;
         margin-right: auto;
@@ -1069,7 +1132,7 @@ form div{
             width: 30px;
             height: 30px;
             border: 1px solid $active-color;
-            border-radius: 40px;
+            border-radius: $radius;
             color: $active-color;
             font-size: rem(12);
         }
@@ -1082,4 +1145,146 @@ form div{
     }
 }
 
+// 角丸の統一
+// ヘッダー上端に接しているので下側だけ丸める
+.btn_mail { border-radius: 0 0 $radius $radius; }
 
+// フッターのロゴから下はうすい青を敷く(文字は黒のまま)
+.footerWrapper {
+    padding-bottom: 0;
+
+    .footerBottom {
+        padding-bottom: 1rem;
+        background-color: #eaf4fb;
+    }
+}
+
+// フッター:左にロゴと住所、右にページ一覧
+.footerWrapper .footerBottom {
+    .contentWrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 48px;
+        max-width: 1000px;
+        padding: 64px 20px;
+        text-align: left;
+    }
+
+    .logo {
+        margin-top: 0;
+        padding: 0;
+        height: auto;
+        display: block;
+    }
+
+    .infoT {
+        display: block;
+        margin-top: 1.5rem;
+    }
+
+    .drawerSns {
+        margin: 2rem 0 0;
+    }
+
+    // 各サービスの公式カラー
+    .drawerSns .snsLine {
+        border: 0;
+        background: #06C755;
+        color: #fff;
+    }
+
+    .drawerSns .snsInsta {
+        border: 0;
+        background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        color: #fff;
+    }
+
+    .footerNav {
+        width: 100%;
+        max-width: 360px;
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 4px;
+            border-bottom: 1px solid #cddfeb;
+            color: #333;
+            font-size: 14px;
+            text-decoration: none;
+
+            &:hover,
+            &:focus-visible {
+                color: $base-color;
+                border-bottom-color: $base-color;
+            }
+        }
+
+        svg {
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: $break-s) {
+        .contentWrap {
+            flex-direction: column;
+            gap: 40px;
+            padding: 48px 20px;
+        }
+
+        .footerInfo {
+            width: 100%;
+        }
+
+        .footerNav {
+            max-width: none;
+        }
+    }
+}
+
+// 採用情報ボタン:お問い合わせと同じあしらいで黄色
+.headerWrapper .hdrLeftArea {
+    grid-template-columns: auto auto auto;
+
+    .hdr_btn { width: 139px; }
+
+    @media (max-width: $break-m) {
+        grid-template-columns: auto;
+    }
+}
+
+.headerWrapper .btn_recruit {
+    margin-left: -8px;
+    border-radius: 0 0 $radius $radius;
+    background: linear-gradient(135deg, #ffd84d 0%, #f0a500 100%);
+    color: $base-color;
+
+    &:hover { color: $base-color; }
+}
+
+.menuWrapper .drawerBottom .drawerRecruitBtn {
+    background: linear-gradient(135deg, #ffd84d 0%, #f0a500 100%);
+    color: $base-color;
+}
+
+// PC:下層ナビはロゴに揃えて左詰め、2つのボタンはナビに少し被る高さにする
+@media (min-width: #{$break-m + 1px}) {
+    .headerWrapper .nav {
+        justify-content: flex-start;
+        padding-left: #{"max(10px, calc(50% - 630px))"};
+    }
+
+    .headerWrapper .hdrLeftArea .hdr_btn {
+        position: relative;
+        z-index: 1; // ナビより手前
+        align-self: start;
+        height: 102px; // 上段80px + ナビに22px被る
+    }
+}

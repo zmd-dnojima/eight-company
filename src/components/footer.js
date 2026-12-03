@@ -14,6 +14,17 @@ import { faLine,faInstagram } from "@fortawesome/free-brands-svg-icons"
 
 import bnr from "../images/bnr.png";
 
+const FOOTER_LINKS = [
+    { label: "ホーム", to: "/" },
+    { label: "私たちについて", to: "/aboutus" },
+    { label: "事業内容", to: "/service" },
+    { label: "お知らせ＆施工事例", to: "/articles" },
+    { label: "セカンドオピニオン", to: "/secondopinion" },
+    { label: "外壁洗浄専門店エイト", to: "/wallwash" },
+    { label: "採用情報", to: "/recruit" },
+    { label: "お問い合わせ", to: "/contact" },
+];
+
 const Footer = ({ isShortMode }) => {
     return (
         <footer className={style.footerWrapper}>
@@ -59,7 +70,9 @@ const Footer = ({ isShortMode }) => {
 
             
             
+            <div className={style.footerBottom}>
             <div className={style.contentWrap}>
+                <div className={style.footerInfo}>
                 <div className={style.logo}><img src={logo} alt="javascript" /></div>
                 <div className={style.infoT}>
                     <div>〒400-0104<br/>山梨県甲斐市龍地556-1</div>
@@ -87,8 +100,22 @@ const Footer = ({ isShortMode }) => {
                     <span>Instagram</span>
                     </a>
                 </div>
+                </div>
+                <nav className={style.footerNav} aria-label="フッターメニュー">
+                    <ul>
+                        {FOOTER_LINKS.map((link) => (
+                            <li key={link.to}>
+                                <Link to={link.to}>
+                                    {link.label}
+                                    <FontAwesomeIcon icon={faChevronRight} />
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
             </div> 
             <div className={style.copyright}>©{new Date().getFullYear()} 株式会社エイトカンパニー All Rights Reserved.</div>
+            </div>
         </footer>
     )
 }

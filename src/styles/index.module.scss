@@ -33,42 +33,41 @@
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
+    // 文字は画面幅に比例して可変(PC: 1440px幅で60px)
     .txtWrap {
         height: 100%;
         width: 100%;
-        
-        padding: 2rem;
-        max-width: 1280px;
-        margin: 0 auto;
+        padding: 0 8.333vw 4.1667vw; // 下の余白は左右の半分
         .txtArea {
           display: flex;
-          justify-content: center;
+          justify-content: flex-end;
           align-items: start;
           flex-direction: column;
           height: 100%;
           text-shadow: 0 0 6px rgb(0, 0, 0, 0.6);
           color: #fff;
           font-weight: 700;
-          font-size: clamp(14px, 3vw, 28px);
+          font-size: 2.4vw;
           span {
-            letter-spacing: 4px;  
-            font-size: clamp(24px, 5vw, 48px);
-            line-height:clamp(32px, 6vw, 74px);
-            
-            padding-bottom: 2rem;
+            font-size: 4.1667vw;
+            line-height: 1.5;
+            letter-spacing: 0.08em;
+            padding-bottom: 2.2vw;
           }
           @media (max-width: $break-s) {
+            font-size: 4.2vw;
             span {
-              padding-bottom: 0.6rem;
+              font-size: 7vw;
+              padding-bottom: 2vw;
             }
           }
-            
-            
         }
-        
     }
-     
-    
+    @media (max-width: $break-s) {
+        .txtWrap {
+            padding: 0 6vw 3vw;
+        }
+    }
 }
 
 
@@ -97,7 +96,7 @@
   width: 160px; // ボタンの横幅
   padding: 10px 16px;
   border: 1px solid #1a2574;
-  border-radius: 30px;
+  border-radius: $radius;
   background-color: transparent;
   color: #1a2574;
   text-decoration: none;
@@ -146,19 +145,19 @@
       }
     }
     .blogDate {
-      font-size: 14px;
+      font-size: 12px;
+      color: #888;
     }
     .blogTitle {
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 400;
     }
   }
   
 }
 .news .blogButton {
   color: $base-color;
-  font-size: 14px;
-  text-decoration: underline;
+  font-size: 16px;
   text-align: right;
 }
 
@@ -191,7 +190,7 @@
 .featureCard {
   background: #fff;
   border: 1px solid #e2e6ed;
-  border-radius: 12px;
+  border-radius: $radius;
   padding: 36px 32px;
   text-align: center;
   transition: transform 0.2s, box-shadow 0.2s;
@@ -232,148 +231,6 @@
   line-height: 1.8;
   margin: 0;
 }
-
-////////////////////////////////////////////////
-// worry
-
-// ---- セクション ----
-.worriesSection {
-  background: #fff;
-  border-top: 6px solid $base-color ;
-  border-bottom: 6px solid $base-color ;
-}
- 
-// ---- タイトル ----
-.worriesTitle {
-    font-size: 26px;
-    color: #fff;
-    text-align: center;
-    padding: 4rem 0;
-    background-color: $base-color;
-    
-    
-  @media (max-width: $break-s) {
-    font-size: 20px;
-    margin-bottom: 48px;
-  }
-}
-.worriesTitleAccent {
-  display: inline-block;
-  margin: 0 2px;
-}
-
-.worriesTitleAccent span {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  
-  width: 1.4em;
-  height: 1.4em;
-  margin: 0 2px;
-  border: 1px solid #fff; /* しっかりした囲み線 */
-  background-color: none;
-  color: #fff;
-}
-
-/* 一番最後の文字だけ右側のマイナスマージンを解除 */
-.worriesTitleAccent span:last-child {
-  margin-right: 0;
-}
- 
-.worriesContent {
-    display: flex;
-    align-items: center;  
-    max-width: 800px;
-    gap: 10px;
-    margin: 0 auto;
-    padding: 2rem 0;
-}
-.worriesRow {
-  width: 100%;
-  @media (max-width: $break-s) {
-    flex-direction: column;
-    padding: 24px 20px;
-    gap: 16px;
-  }
-}
- 
-// 右寄せ（吹き出し→人物）
-.worriesRowRight {
-    flex-direction: row;
-    background: #f5f7fa;
-    @media (max-width: $break-s) {
-    flex-direction: column-reverse;
-    }
-}
- 
-// 左寄せ（人物→吹き出し）
-.worriesRowLeft {
-    flex-direction: row;
-    background-color: #fff;
-    @media (max-width: $break-s) {
-        flex-direction: column;
-    }
-}
- 
-// ---- 人物画像 ----
-.worriesPerson {
-  width: 100px;
-  height: 120px;
-  object-fit: contain;
-  flex-shrink: 0;
- 
-  @media (max-width: $break-s) {
-    width: 80px;
-    height: 96px;
-  }
-}
- 
-// ---- 吹き出し群 ----
-.worriesBubbles {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-}
- 
-// ---- 吹き出し ----
-.worriesBubble {
-  display: inline-block;
-  background: #fff;
-  border: 1px solid #dde2ec;
-  border-radius: 8px;
-  padding: 12px 18px;
-  font-size: 14px;
-  color: #333;
-  line-height: 1.7;
-  margin: 0;
- 
-  @media (max-width: $break-s) {
-    font-size: 13px;
-  }
-}
-
-.worriesRowLeft .worriesBubble {
-    background: #f5f7fa;
-}
- 
-// ---- 締めコピー ----
-.worriesClosing {
-    text-align: center;
-    background: $base-color;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 4rem 1rem;
-    color: #fff;
-}
- 
-.worriesClosingAccent {
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 2rem;
-}
-
 
 ////////////////////////////////////////////////
 // about
@@ -460,7 +317,7 @@
   width: 160px; // ボタンの横幅
   padding: 10px 16px;
   border: 1px solid #1a2574;
-  border-radius: 30px;
+  border-radius: $radius;
   background-color: transparent;
   color: #1a2574;
   text-decoration: none;
@@ -525,7 +382,7 @@
             text-align: left;
             background: #fff;
             padding: 0.6rem 1rem;
-            border-radius: 0.6rem;
+            border-radius: $radius;
             transition: all 0.3s;
             
             
@@ -685,7 +542,7 @@
   align-self: flex-start;
   padding: 12px 24px;
   border: 1px solid #1a2574;
-  border-radius: 30px;
+  border-radius: $radius;
   background: #fff;
   color: #1a2574;
   font-size: 13px;
@@ -696,4 +553,576 @@
 .soIcon {
   font-size: 11px;
   transition: transform 0.2s;
+}
+
+// 角丸の統一
+.soBanner { border-radius: $radius; }
+// NEW バッジが欠けないよう、overflow は使わず画像と本文側の角を丸める
+main .secondOpinion .soBanner .soImg,
+main .secondOpinion .soBanner .soImg img { border-radius: $radius 0 0 $radius; }
+@media (max-width: $break-s) {
+  main .secondOpinion .soBanner .soImg,
+  main .secondOpinion .soBanner .soImg img { border-radius: $radius $radius 0 0; }
+}
+.infoCard { border-radius: $radius; }
+
+// お知らせカード:全体がボタンだと分かる見た目
+.news .blogArea {
+  padding-bottom: 2rem;
+
+  > a {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 16px;
+    background: #fff;
+    border: 1px solid #e2e6ed;
+    border-radius: $radius;
+    box-shadow: 0 4px 14px rgba(26, 47, 94, 0.1);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-4px);
+      border-color: $base-color;
+      box-shadow: 0 10px 28px rgba(26, 47, 94, 0.18);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(26, 47, 94, 0.12);
+    }
+  }
+
+  .blogCard {
+    margin: 0 0 12px;
+  }
+
+  .blogImgWrapper {
+    border-radius: $radius;
+    margin-bottom: 8px;
+  }
+
+  .blogButton {
+    margin-top: auto;
+  }
+}
+
+// お知らせカード:縦一列。左に画像、右端に「もっと見る」
+.news .blogArea {
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  > a {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 20px 12px 12px;
+  }
+
+  .blogCard {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 24px;
+    row-gap: 6px;
+
+    .blogImgWrapper {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      margin: 0;
+    }
+
+    .blogDate {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    .blogTitle {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: start;
+    }
+  }
+
+  .blogButton {
+    flex-shrink: 0;
+    margin-top: 0;
+  }
+
+  @media (max-width: $break-s) {
+    > a {
+      gap: 10px;
+      padding: 10px 14px 10px 10px;
+    }
+
+    .blogCard {
+      grid-template-columns: 120px minmax(0, 1fr);
+      column-gap: 12px;
+
+      .blogTitle {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+    }
+  }
+}
+
+// お知らせ:見出し行とカードの幅を揃える
+.news .subTitleWrap {
+  max-width: 960px;
+  margin: 0 auto;
+
+  @media (max-width: $break-s) {
+    align-items: stretch;
+    gap: 1rem;
+
+    .moreButton {
+      width: 100%;
+    }
+  }
+}
+
+////////////////////////////////////////////////
+// トップページの各コンテンツの余白を統一
+$section-y: 64px;
+$section-y-sp: 48px;
+$section-x: 20px;
+$heading-gap: 32px; // 見出しと中身の間
+
+.news .contentWrap,
+.secondOpinion,
+.featuresSection,
+.aboutServiceSection,
+.faqSection {
+  padding: $section-y $section-x;
+
+  @media (max-width: $break-s) {
+    padding: $section-y-sp $section-x;
+  }
+}
+
+.news .subTitleWrap {
+  padding: 0 0 $heading-gap;
+}
+
+.news .blogArea {
+  padding-bottom: 0;
+}
+
+.faqSection .subTitle {
+  margin-bottom: $heading-gap;
+}
+
+.faqSection .inner_faq {
+  padding: 0;
+}
+
+// セカンドオピニオンのバナー:幅をお知らせと揃える
+.secondOpinion .soBanner {
+  max-width: 960px;
+}
+// 画面の左右の余白が狭い幅でも NEW バッジが画面外に出ないようにする
+@media (min-width: $break-s + 1) and (max-width: 1040px) {
+  .secondOpinion .soNew {
+    left: -12px;
+  }
+}
+
+// お知らせカード:画像をカードの高さいっぱいに(下に隙間を作らない)
+.news .blogArea .blogCard {
+  .blogImgWrapper {
+    align-self: stretch;
+
+    .blogImgContent,
+    img {
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      display: block;
+      object-fit: cover;
+    }
+  }
+
+  @media (max-width: $break-s) {
+    .blogImgWrapper {
+      position: relative;
+      aspect-ratio: auto;
+      min-height: 90px;
+
+      // 画像の元の高さでカードが伸びないようにする
+      .blogImgContent {
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+}
+
+// SP では VIEW MORE をカードの下に置く
+@media (max-width: $break-s) {
+  .news .contentWrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .news .subTitleWrap {
+    display: contents;
+  }
+
+  .news .subTitle {
+    order: 1;
+    margin-bottom: $heading-gap;
+  }
+
+  .news .blogArea {
+    order: 2;
+    width: 100%;
+  }
+
+  .news .moreButton {
+    order: 3;
+    margin-top: 24px;
+  }
+}
+
+////////////////////////////////////////////
+
+////////////////////////////////////////////////
+// 強み:左は画面の左端いっぱいの写真、右は文字(全体が「私たちについて」への導線)
+.uspBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  color: inherit;
+  text-decoration: none;
+
+  @media (max-width: $break-s) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+.uspMedia {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 560px;
+  justify-self: end;
+  // 左上に小さい写真がはみ出す分の余白
+  padding: 56px 0 0 56px;
+
+  @media (max-width: $break-s) {
+    justify-self: center;
+    padding: 40px 0 0 32px;
+  }
+}
+
+// 大きい写真:切り抜かず元の縦横比のまま表示する
+main .uspMedia .uspImgMain {
+  overflow: hidden;
+  border-radius: $radius;
+
+  > div {
+    display: block;
+  }
+}
+
+// 小さい写真:大きい写真の左上に重ねる
+main .uspMedia .uspImgSub {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52%;
+  overflow: hidden;
+  border-radius: $radius;
+  box-shadow: 0 6px 18px rgba(26, 47, 94, 0.2);
+
+  > div {
+    display: block;
+  }
+
+  @media (max-width: $break-s) {
+    left: 0;
+    width: 56%;
+  }
+}
+
+.uspBody {
+  width: 100%;
+  max-width: 560px;
+  padding: 24px 32px 32px;
+  background: #fff;
+  border: 1px solid #e2e6ed;
+  border-radius: $radius;
+  box-shadow: 0 4px 14px rgba(26, 47, 94, 0.1);
+  text-align: center;
+  transition: box-shadow 0.2s, border-color 0.2s;
+
+  @media (max-width: $break-s) {
+    justify-self: center;
+    width: calc(100% - 32px);
+    padding: 12px 16px 20px;
+  }
+}
+
+
+.uspTitles {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+
+  li {
+    padding: 14px 4px;
+    border-bottom: 1px solid #e2e6ed;
+  }
+}
+
+.uspTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: $base-color;
+  font-size: 16px;
+  font-weight: 700;
+
+  @media (max-width: $break-s) {
+    font-size: 15px;
+  }
+}
+
+.uspStar {
+  flex-shrink: 0;
+  color: $active-color;
+  font-size: 13px;
+}
+
+.uspText {
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.uspButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 400px;
+  padding: 16px 24px;
+  border-radius: $radius;
+  background: $base-color;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.uspButton {
+  text-decoration: none;
+  transition: opacity 0.2s;
+
+  &:link,
+  &:visited {
+    color: #fff;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    opacity: 0.85;
+  }
+}
+
+// この部分の写真は角丸にしない
+main .uspMedia div.uspImgMain,
+main .uspMedia div.uspImgSub,
+main .uspMedia div.uspImgMain img,
+main .uspMedia div.uspImgSub img {
+  border-radius: 0;
+}
+
+// 左上の写真をさらに左へ
+main .uspMedia div.uspImgSub {
+  left: -12px;
+
+  @media (min-width: 1200px) {
+    left: -40px;
+  }
+
+  @media (max-width: $break-s) {
+    left: -16px;
+  }
+}
+
+// 大きい写真を右下の位置はそのままに小さくする
+main .uspMedia div.uspImgMain {
+  width: 85%;
+  margin-left: auto;
+}
+
+.uspMedia {
+  align-self: end;
+  margin-bottom: 13px;
+
+  @media (max-width: $break-s) {
+    margin-bottom: 0;
+  }
+}
+
+// PC は上下のコンテンツとの余白を広めに
+@media (min-width: $break-s + 1) {
+  .news ~ .featuresSection {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+}
+
+////////////////////////////////////////////// よくある質問:ひとつずつ間隔をあける
+.faqSection .item_faq {
+  margin-bottom: 16px;
+  border-top-width: 1px !important;
+  border-top-style: solid !important;
+  border-top-color: #dee2e6 !important;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// サービスだけの導線にしたので、カードは中央に1枚
+.aboutServiceSection .cardContainer {
+  max-width: 600px;
+}
+
+// サービス導線:写真は明るく、カードは紺ベタに白文字
+.aboutServiceSection {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)),
+    url('../images/others.jpg');
+}
+
+.aboutServiceSection .infoCard {
+  background-color: $base-color;
+  border-top: 0;
+  color: #fff;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
+
+  .cardTitle,
+  .cardTitle span,
+  .cardText {
+    color: #fff;
+  }
+
+  .cardButton {
+    background: #fff;
+    border-color: #fff;
+    color: $base-color;
+
+    &:hover,
+    &:focus-visible {
+      background: transparent;
+      color: #fff;
+    }
+  }
+}
+
+// サービス導線:3つの事業を写真つきで紹介
+.aboutServiceSection {
+  aspect-ratio: auto;
+}
+
+.aboutServiceSection .cardContainer {
+  max-width: 960px;
+}
+
+.aboutServiceSection .infoCard {
+  text-align: center;
+
+  .cardText {
+    margin-bottom: 24px;
+  }
+
+  .cardButton {
+    min-width: 240px;
+  }
+}
+
+.serviceList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+
+  > li > div {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: $break-s) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+// ボタンは中央に
+.aboutServiceSection .infoCard .cardButton {
+  align-self: center;
+  margin: 0 auto;
+}
+
+// サービス導線:荒い写真は紺フィルター+ぼかしで雰囲気に。カードは紺ベタのまま
+.aboutServiceSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: $base-color;
+
+  // 背景の写真(ぼかした端が透けないように少し大きく敷く)
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    z-index: -2;
+    background: url('../images/others.jpg') center / cover no-repeat;
+    filter: blur(5px);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba($base-color, 0.3);
+  }
+}
+
+// 紺のカードが背景に沈まないように影を強める
+.aboutServiceSection .infoCard {
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4);
 }

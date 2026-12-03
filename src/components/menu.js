@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from "gatsby"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons"
+import { faEnvelope, faUser, faChevronRight } from "@fortawesome/free-solid-svg-icons"
 import { faLine, faInstagram } from "@fortawesome/free-brands-svg-icons"
 import { useLocation } from "@reach/router"
 import * as style from "../styles/common.module.scss"
@@ -18,8 +18,7 @@ const NAV_LINKS = [
 const Menu = () => {
 
     const location = useLocation()
-    const rootPath = `${__PATH_PREFIX__}/`
-    const isRootPath = location.pathname === rootPath
+    const isCurrent = (to) => location.pathname.startsWith(to)
 
     const [active, setActive] = useState(false)
     const classToggle = () => {
@@ -40,33 +39,42 @@ const Menu = () => {
         <div className={`${style.menuInner} ${active ? style.menuShow : ''}`}>
   
           <nav className={style.drawerNav}>
-            {NAV_LINKS.map(({ label, to, extraClass }) => (
-              <Link
-                key={to}
-                to={to}
-                onClick={classToggle}
-                className={`
-                            ${style.drawerNavLink} 
-                            ${location.pathname.startsWith(to) ? style.active : ""}
-                            ${extraClass || ""} 
-                          `}
-              >
-                {label}
-              </Link>
-            ))}
+            {NAV_LINKS.map(({ label, to }) => {
+              // 記事詳細(/blog/…)も「お知らせ＆施工事例」の中とみなす
+              const current = isCurrent(to) || (to === "/articles" && isCurrent("/blog"))
+              return (
+                <Link
+                  key={to}
+                  to={to}
+                  onClick={classToggle}
+                  className={`${style.drawerNavLink} ${current ? style.active : ""}`}
+                  aria-current={current ? "page" : undefined}
+                >
+                  <span>{label}</span>
+                  <FontAwesomeIcon icon={faChevronRight} />
+                </Link>
+              )
+            })}
           </nav>
  
           <div className={style.drawerBottom}>
             <Link
               to="/contact"
               onClick={classToggle}
-              className={`${style.drawerContactBtn} ${
-                location.pathname === "/contact" || location.pathname === "/contact/"
-                  ? style.selected : ""
-              }`}
+              className={`${style.drawerContactBtn} ${isCurrent("/contact") ? style.selected : ""}`}
+              aria-current={isCurrent("/contact") ? "page" : undefined}
             >
               <FontAwesomeIcon icon={faEnvelope} />
               <span>お問い合わせ</span>
+            </Link>
+            <Link
+              to="/recruit"
+              onClick={classToggle}
+              className={`${style.drawerContactBtn} ${style.drawerRecruitBtn} ${isCurrent("/recruit") ? style.selected : ""}`}
+              aria-current={isCurrent("/recruit") ? "page" : undefined}
+            >
+              <FontAwesomeIcon icon={faUser} />
+              <span>採用情報</span>
             </Link>
   
             <div className={style.drawerSns}>

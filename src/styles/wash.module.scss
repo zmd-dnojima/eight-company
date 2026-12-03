@@ -132,7 +132,7 @@
         .mvname {
             font-size: calc(1.25vw + 1rem);
             background: #fff;
-            border-radius: 4px;
+            border-radius: $radius;
             text-align: center;
             padding: .8rem;
             margin-top: 10px;
@@ -351,7 +351,7 @@
         .featureCard {
             background: #fff;
             border: 1px solid #e2e6ed;
-            border-radius: 12px;
+            border-radius: $radius;
             padding: 36px 32px;
             text-align: center;
             transition: transform 0.2s, box-shadow 0.2s;
@@ -467,7 +467,7 @@
 .flowCard {
   width: 100%;
   background-color: #ffffff;
-  border-radius: 8px;
+  border-radius: $radius;
   padding: 30px 40px;
   box-sizing: border-box;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); // 柔らかい影
@@ -695,7 +695,7 @@
         margin: 0 auto;
         background: #fff;
         padding: 2rem 1rem;
-        border-radius: 6px;
+        border-radius: $radius;
 
         @media (max-width: $break-s) {
             flex-direction: column;
@@ -786,7 +786,7 @@
         font-size: 16px;
         padding: 14px 0;
         width: 100%; // ボックス内でのボタンの幅
-        border-radius: 6px; // 丸角カプセル型
+        border-radius: $radius; // 丸角カプセル型
         box-shadow: 0 4px 10px rgba(26, 37, 116, 0.2);
         transition: background-color 0.2s, transform 0.2s;
         
@@ -818,7 +818,7 @@
         font-size: 16px;
         padding: 14px 0;
         width: 100%; // ボックス内でのボタンの幅
-        border-radius: 6px; // 丸角カプセル型
+        border-radius: $radius; // 丸角カプセル型
         box-shadow: 0 4px 10px rgba(26, 37, 116, 0.2);
         transition: background-color 0.2s, transform 0.2s;
         border: 0px;
@@ -969,7 +969,7 @@
                 text-align: left;
                 background: #fff;
                 padding: 0.6rem 1rem;
-                border-radius: 0.6rem;
+                border-radius: $radius;
                 transition: all 0.3s;
                 
                 
@@ -1069,5 +1069,9 @@
     }
 }
 
-
-
+// 角丸の統一
+.hdr_btn a,
+.title_jp,
+.price_1,
+.price_2,
+.price_3 { border-radius: $radius; }

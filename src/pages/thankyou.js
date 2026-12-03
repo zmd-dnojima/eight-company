@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Link, graphql } from "gatsby" 
 import Layout from "../components/layout"
+import Breadcrumb from "../components/breadcrumb"
 import Seo from "../components/seo"
 import * as style from "../styles/common.module.scss"
 // import * as style from "../styles/common.module.scss"
@@ -14,6 +15,7 @@ const Thankyou = () => {
             <div className={style.subHeader}>
                 <p>お問い合わせありがとうございます</p>
             </div>
+            <Breadcrumb items={[{ label: "お問い合わせ完了" }]} />
             <div className={style.contentWrap}>
                     <p>
                     お問い合わせありがとうございます。<br/>

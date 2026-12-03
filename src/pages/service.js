@@ -19,6 +19,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { Accordion } from 'react-bootstrap';
 
 import Layout from "../components/layout"
+import Breadcrumb from "../components/breadcrumb"
 import Seo from "../components/seo"
 import Loader from "../components/loader"
 import SwiperLoop from "../components/swiperloop"
@@ -74,6 +75,11 @@ const Service = (props) => {
         }
     ];
 
+    const departments = [
+        { en: "CONSTRUCTION", name: "工事部", items: services.slice(0, 4) },
+        { en: "MAINTENANCE", name: "メンテナンス部", items: services.slice(4) }
+    ];
+
     const flowSteps = [
         {
             step: "STEP 1",
@@ -127,45 +133,47 @@ const Service = (props) => {
                         <div className={style.txtArea}><span>SERVICE</span><br/>事業内容</div>
                     </div>
                 </section>
+                <Breadcrumb items={[{ label: "事業内容" }]} />
 
                 <section className={style.serviceSection}>
-                    <div className={style.servicePointContainer}>
-                        
-                        {/* 5つのサービスリストのループ */}
-                        <div className={style.serviceGridList}>
-                            {services.map((item, index) => (
-                                <React.Fragment key={index}>
-                                    {/* インデックスが2（3番目の要素）の直前に見出しを表示 */}
-                                    {index === 0 && (
-                                        <h2>工事部</h2>
-                                    )}
-                                    {index === 4 && (
-                                        <h2>メンテナンス部</h2>
-                                    )}
+                    {/* 部門ごとに背景を分ける */}
+                    {departments.map((dept, deptIndex) => (
+                        <div key={dept.en} className={style.department}>
+                            <div className={style.servicePointContainer}>
 
-                                    <div className={style.serviceRow}>
-                                        <div className={style.serviceImageZone}>
-                                            <img src={item.img} alt={item.title} />
+                                <h2 className={style.deptTitle}>
+                                    <span>{dept.en}</span>
+                                    {dept.name}
+                                </h2>
+
+                                <div className={style.serviceGridList}>
+                                    {dept.items.map((item) => (
+                                        <div key={item.title} className={style.serviceRow}>
+                                            <div className={style.serviceImageZone}>
+                                                <img src={item.img} alt={item.title} />
+                                            </div>
+                                            <div className={style.serviceTextZone}>
+                                                <h3 className={style.serviceItemTitle}>{item.title}</h3>
+                                                <p className={style.serviceItemDesc}>{item.desc}</p>
+                                            </div>
                                         </div>
-                                        <div className={style.serviceTextZone}>
-                                            <h3 className={style.serviceItemTitle}>{item.title}</h3>
-                                            <p className={style.serviceItemDesc}>{item.desc}</p>
-                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* 下部のお問い合わせ誘導エリア */}
+                                {deptIndex === departments.length - 1 && (
+                                    <div className={style.serviceBottomLead}>
+                                        <p className={style.leadText}><span>その他お外のことなら</span><span>なんでもご相談ください。</span></p>
+                                        <Link to="/contact/" className={style.leadButton}>
+                                            <FontAwesomeIcon icon={faEnvelope} className={style.leadIcon} />
+                                            <span>お問い合わせ</span>
+                                        </Link>
                                     </div>
-                                </React.Fragment>
-                            ))}
-                        </div>
+                                )}
 
-                        {/* 下部のお問い合わせ誘導エリア */}
-                        <div className={style.serviceBottomLead}>
-                            <p className={style.leadText}>その他お外のことならなんでもご相談ください。</p>
-                            <Link to="/contact/" className={style.leadButton}>
-                                <FontAwesomeIcon icon={faEnvelope} className={style.leadIcon} />
-                                <span>お問い合わせ</span>
-                            </Link>
+                            </div>
                         </div>
-
-                    </div>
+                    ))}
                 </section>
 
 

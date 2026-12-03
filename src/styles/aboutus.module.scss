@@ -3,10 +3,7 @@
 @import './common.module.scss';
 
 .subVisual {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/aboutus/hero.jpg');
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
+    --hero: url('../images/aboutus/hero.jpg');
 }
 
 // 代表挨拶セクション全体の背景や余白
@@ -182,4 +179,101 @@
       opacity: 0.7;
     }
   }
+}
+////////////////////////////////////////////////
+// feature
+.featuresSection {
+  padding: 80px 20px;
+  background-color: #f0f2f5;
+  background-image:
+    linear-gradient(rgba(180, 190, 210, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 190, 210, 0.5) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+ 
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+ 
+  @media (max-width: $break-s) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+ 
+.featureCard {
+  background: #fff;
+  border: 1px solid #e2e6ed;
+  border-radius: $radius;
+  padding: 36px 32px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+ 
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(26, 47, 94, 0.1);
+  }
+ 
+  @media (max-width: $break-s) {
+    padding: 28px 24px;
+  }
+}
+ 
+// ---- 星 ----
+.featureStars {
+  font-size: 13px;
+  color: $active-color;
+  letter-spacing: 4px;
+  margin: 0 0 10px;
+}
+ 
+.featureTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: $base-color;
+  margin: 0 0 16px;
+  line-height: 1.4;
+ 
+  @media (max-width: $break-s) {
+    font-size: 19px;
+  }
+}
+ 
+.featureText {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.8;
+  margin: 0;
+}
+
+
+// 代表挨拶の本文:明朝体+罫線でノートに書いた感じに
+$rule: 36px;
+
+.note {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  // 1行ごとに下線(行の高さと同じ間隔で引く)
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent $rule - 1px,
+    #c5d3e6 $rule - 1px,
+    #c5d3e6 $rule
+  );
+}
+
+// 行が罫線からずれないよう、行間と段落間を罫線の高さに揃える
+.note .greetingParagraph,
+.note .greetingParagraph:nth-child(2),
+.note .greetingParagraph:last-child {
+  margin: 0;
+  padding: 0 4px;
+  line-height: $rule;
+}
+
+.note .greetingParagraph + .greetingParagraph {
+  margin-top: $rule;
 }
