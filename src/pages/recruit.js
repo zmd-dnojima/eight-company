@@ -11,7 +11,7 @@ import Layout from "../components/layout"
 import Breadcrumb from "../components/breadcrumb"
 import Seo from "../components/seo"
 import * as style from "../styles/recruit.module.scss"
-import catchText from "../images/recruit/recruit_txt.svg"
+import catchText from "../images/recruit/recruit_txt.webp"
 
 const merits = [
     {
@@ -56,7 +56,7 @@ const meritImages = [
 const Recruit = () => (
     // このページ専用の問い合わせ欄があるので、フッター共通の欄は出さない
     <Layout hideContact>
-        <Seo title="採用情報 | 株式会社エイトカンパニー" description="株式会社エイトカンパニー | 採用情報。未来を担ぐ職人候補を募集しています。" />
+        <Seo title="採用情報｜株式会社エイトカンパニー" description="山梨県の外構・エクステリア職人を募集しています。未経験者も経験者も歓迎。株式会社エイトカンパニーの採用情報です。" />
         <div className={style.main}>
             <section className={style.subVisual}>
                 <div className={style.txtWrap}>

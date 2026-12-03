@@ -10,10 +10,10 @@ import * as style from "../styles/common.module.scss"
 const Thankyou = () => {
     return(
         <Layout hideContact={true}>
-            <Seo title="お問い合わせ完了" description="株式会社エイトカンパニー | お問い合わせ完了" />
+            <Seo title="お問い合わせ完了｜株式会社エイトカンパニー" description="お問い合わせを受け付けました。" noindex />
             <div className={style.main}>
             <div className={style.subHeader}>
-                <p>お問い合わせありがとうございます</p>
+                <h1>お問い合わせありがとうございます</h1>
             </div>
             <Breadcrumb items={[{ label: "お問い合わせ完了" }]} />
             <div className={style.contentWrap}>

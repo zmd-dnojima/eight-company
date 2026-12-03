@@ -24,7 +24,10 @@ export const microcmsImage = (url, width) => {
 
 // 本文(HTML)に貼られた画像も同じように変換する
 export const microcmsContent = (html, width = 1200) =>
-    (html || "").replace(
+    (html || "")
+        // 本文の画像は近くまでスクロールしてから読み込む
+        .replace(/<img\b(?![^>]*\sloading=)/gi, '<img loading="lazy" decoding="async"')
+        .replace(
         /(<img\b[^>]*?\ssrc=")([^"]+)(")/gi,
         (match, head, src, tail) =>
             head + microcmsImage(src.replace(/&amp;/g, "&"), width).replace(/&/g, "&amp;") + tail

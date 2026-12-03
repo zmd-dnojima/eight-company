@@ -13,12 +13,6 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
           }
         }
       }
-      allMicrocmsTags {
-        nodes {
-          id
-          name
-        }
-      }
     }
   `);
 
@@ -36,38 +30,14 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
 
   const posts = result.data.allMicrocmsBlog.edges;
 
-  // 1. 記事一覧ページ（ページネーション）追加
-  const postsPerPage = 2; // 1ページあたりの記事数
-  const numPages = Math.ceil(posts.length / postsPerPage);
-  Array.from({ length: numPages }).forEach((_, i) => {
-    createPage({
-      path: i === 0 ? `/blog` : `/blog/${i + 1}`,
-      component: path.resolve('./src/templates/blog-list.js'),
-      context: {
-        limit: postsPerPage,
-        skip: i * postsPerPage,
-        numPages,
-        currentPage: i + 1,
-      },
-    });
-  });
+  // 以前あった簡易一覧(/blog, /blog/2…, /tags/…)はお知らせ一覧へ転送する
+  // 記事(/blog/記事ID)は転送しない
+  const oldListPaths = ["/blog", ...Array.from({ length: 19 }, (_, i) => `/blog/${i + 2}`), "/tags/*"]
+  oldListPaths.forEach((fromPath) => {
+    actions.createRedirect({ fromPath, toPath: "/articles/", isPermanent: true })
+  })
 
-  // 2. タグごとのページ生成
-  if (result.data.allMicrocmsTags && result.data.allMicrocmsTags.nodes) {
-    const tags = result.data.allMicrocmsTags.nodes;
-    tags.forEach(tag => {
-      createPage({
-        path: `/tags/${tag.name}`,
-        component: path.resolve('./src/templates/tag-list.js'),
-        context: {
-          tagId: tag.id,
-          tagName: tag.name,
-        },
-      });
-    });
-  }
-
-  // 3. ブログ詳細ページの生成
+  // ブログ詳細ページの生成
   const blogTemplate = path.resolve(`./src/templates/single-blog.js`)
 
   posts.forEach((edge) => {

@@ -35,7 +35,7 @@ const Worries = () => (
             <div className={style.people} aria-hidden="true">
                 {PEOPLE.map((src, i) => (
                     <span key={i} className={style.person}>
-                        <img src={src} alt="" />
+                        <img loading="lazy" decoding="async" src={src} alt="" />
                     </span>
                 ))}
             </div>

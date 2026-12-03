@@ -46,11 +46,11 @@ const Blog = (props) => {
 
     return (
         <Layout>
-            <Seo title="株式会社エイトカンパニー" description="株式会社エイトカンパニー | 記事一覧ページです" />
+            <Seo title="お知らせ・施工事例｜株式会社エイトカンパニー" description="株式会社エイトカンパニーのお知らせと、山梨県内の外構・エクステリア工事の施工事例を紹介します。" />
             <div className={style.main}>
                 <section className={style.subVisual}>
                     <div className={style.txtWrap}>
-                        <div className={style.txtArea}><span>NEWS</span><br/>お知らせ&施工事例一覧</div>
+                        <h1 className={style.txtArea}><span>NEWS</span><br/>お知らせ&施工事例一覧</h1>
                     </div>
                 </section>
                 <Breadcrumb items={[{ label: "お知らせ＆施工事例一覧" }]} />
@@ -73,12 +73,12 @@ const Blog = (props) => {
 
                     <div className={style.blogArea}>  
                         {filteredPosts.length > 0 ? (
-                            filteredPosts.map((novel) => (
+                            filteredPosts.map((novel, index) => (
                                 <Link to={'../blog/' + novel.node.blogId} key={novel.node.blogId}>
                                     <div className={style.blogCard}>                            
                                         <div className={style.blogImgWrapper}>
                                             <div className={style.blogImgContent}>
-                                                <img src={microcmsImage(novel.node.thumbnail.url, 800)} alt={novel.node.title} className={style.cardImg} />
+                                                <img src={microcmsImage(novel.node.thumbnail.url, 800)} alt={novel.node.title} className={style.cardImg} loading={index < 3 ? "eager" : "lazy"} decoding="async" />
                                             </div>
                                         </div>
                                         <div className={style.blogTxtArea}>

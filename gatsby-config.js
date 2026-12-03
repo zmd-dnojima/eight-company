@@ -17,18 +17,24 @@ module.exports = {
       res.status(result.statusCode).set(result.headers).send(result.body)
     })
   },
-  trailingSlash: "never", // 👈 これを追記（フォルダ化を禁止する魔法のオプションです）
+  // サーバー(Netlify)の表示に合わせて、URLの末尾は「/」ありに統一
+  trailingSlash: "always",
   siteMetadata: {
     defaultTitle: `株式会社エイトカンパニー`,
     defaultDescription: `山梨県の外構・エクステリア工事を承っている専門会社です`,
-    defaultImage: "src/image/social-card.png",
     siteUrl: "https://eight-company.com/",
   },
   plugins: [
     `gatsby-plugin-sass`, 
     `gatsby-plugin-react-helmet`,
     `gatsby-plugin-image`,
-    `gatsby-plugin-sitemap`,
+    {
+      resolve: `gatsby-plugin-sitemap`,
+      options: {
+        // 送信完了と下書きプレビューは検索に載せない
+        excludes: [`/thankyou`, `/thankyou/`, `/single-blog-preview`, `/single-blog-preview/`],
+      },
+    },
     `gatsby-plugin-netlify`,
     `react-router-dom`,
     `react-router-hash-link`,
@@ -66,8 +72,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `gatsby-starter-default`,
-        short_name: `starter`,
+        name: `株式会社エイトカンパニー`,
+        short_name: `エイトカンパニー`,
         start_url: `/`,
         background_color: `#663399`,
         // theme_color: `#663399`,

@@ -25,7 +25,18 @@ import p8 from "../images/loopImg/s8.jpg"
 import p9 from "../images/loopImg/s9.jpg"  
 import p10 from "../images/loopImg/s10.jpg"  
 
-const SLIDES = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10];
+const SLIDES = [
+    { src: p1, alt: "ウッドデッキと目隠しフェンスの施工例" },
+    { src: p2, alt: "門柱とアプローチの施工例" },
+    { src: p3, alt: "人工芝と植栽の庭の施工例" },
+    { src: p4, alt: "人工芝と木目調フェンスの施工例" },
+    { src: p5, alt: "飛び石と砂利の庭の施工例" },
+    { src: p6, alt: "駐車場とカーポートの施工例" },
+    { src: p7, alt: "ウッドデッキの施工例" },
+    { src: p8, alt: "門まわりの外構の施工例" },
+    { src: p9, alt: "石張りの施工例" },
+    { src: p10, alt: "植栽と人工芝の前庭の施工例" },
+];
 
 const SwiperLoop = (props) => {
 
@@ -52,9 +63,9 @@ const SwiperLoop = (props) => {
                 allowTouchMove={false}
                 className={style.swiperloop}
             >
-            {[...SLIDES, ...SLIDES, ...SLIDES].map((src, i) => (
+            {[...SLIDES, ...SLIDES, ...SLIDES].map(({ src, alt }, i) => (
                 <SwiperSlide key={i}>
-                    <img src={src} alt="" />
+                    <img src={src} alt={alt} />
                 </SwiperSlide>
             ))}
             </Swiper>

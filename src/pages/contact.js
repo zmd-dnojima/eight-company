@@ -9,9 +9,9 @@ import * as style from "../styles/common.module.scss"
 const Contact = () => {
     return (
         <Layout hideContact={true}>
-            <Seo title="お問い合わせ" description="外壁洗浄専門店エイト｜お問い合わせページです。" />
+            <Seo title="お問い合わせ｜株式会社エイトカンパニー" description="株式会社エイトカンパニーへのお問い合わせページです。外構・エクステリア工事や外壁洗浄のご相談、お見積りを承ります。" />
             <div className={style.subHeader}>
-                <p>お問い合わせ</p>
+                <h1>お問い合わせ</h1>
             </div>
             <Breadcrumb items={[{ label: "お問い合わせ" }]} />
             <DummyForm/>

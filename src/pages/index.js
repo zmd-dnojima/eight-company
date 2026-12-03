@@ -90,17 +90,17 @@ const Index = (props) => {
         
         <Layout>
             
-            <Seo title="株式会社エイトカンパニー" description="株式会社エイトカンパニー | ホーム" />
+            <Seo title="山梨の外構・エクステリア工事｜株式会社エイトカンパニー" description="山梨県の外構・エクステリア専門店、株式会社エイトカンパニー。新築外構やお庭のリフォーム、外壁洗浄まで承ります。お見積りは無料です。" />
             {/* <Loader /> */}
             <div className={style.main}>
 
 
                 <section className={style.mainVisual}>
                     <div className={style.txtWrap}>
-                        <div className={style.txtArea}>
+                        <h1 className={style.txtArea}>
                             <span>世代を超えて<br/>家族の笑顔が続く外構に</span>
                             山梨の外構・エクステリア専門店
-                        </div>                    </div>
+                        </h1>                    </div>
                 </section>
 
 
@@ -137,7 +137,7 @@ const Index = (props) => {
                             singleBlog.map((novel, index) =>(
                                 <Link to={`/blog/${novel.node.blogId}`} key={index}>
                                     <div className={style.blogCard}>                            
-                                        <div className={style.blogImgWrapper}><div className={style.blogImgContent}><img src={microcmsImage(novel.node.thumbnail.url, 600)} alt="card-image" className={style.cardImg} /></div></div>
+                                        <div className={style.blogImgWrapper}><div className={style.blogImgContent}><img loading="lazy" decoding="async" src={microcmsImage(novel.node.thumbnail.url, 600)} alt={novel.node.title} className={style.cardImg} /></div></div>
                                         <div className={style.blogDate}> {`${dayjs(novel.node.date).tz().format("YYYY年MM月DD日")}`}</div>
                                         {/* <div className={style.blogTags}>{novel.node.tags && novel.node.tags.map((tag) => (<span key={tag.id}>{tag.name}</span>))}</div>   */}
                                         <div className={style.blogTitle}>{novel.node.title}</div>
@@ -156,7 +156,7 @@ const Index = (props) => {
                     <Link to="/secondopinion/" className={style.soBanner}>
                         <span className={style.soNew}>NEW</span>
                         <div className={style.soImg}>
-                            <StaticImage src="../images/bnr1.jpg" alt="secondOpinion" className={style.soImgInner} objectFit="cover"/>
+                            <StaticImage src="../images/bnr1.jpg" alt="外構セカンドオピニオン" className={style.soImgInner} objectFit="cover"/>
                         </div>
                         <div className={style.soBody}>
                             <div className={style.soEn}>SECOND OPINION SERVICE</div>

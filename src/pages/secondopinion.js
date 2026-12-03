@@ -51,7 +51,7 @@ const AboutUs = (props) => {
         
         <Layout>
             
-            <Seo title="株式会社エイトカンパニー" description="株式会社エイトカンパニー | セカンドオピニオン" />
+            <Seo title="外構セカンドオピニオン｜株式会社エイトカンパニー" description="ハウスメーカー等で外構をご検討中の方へ。お手元の見積もりや図面を、山梨の外構専門会社が無料で確認する外構セカンドオピニオンです。" />
             {/* <Loader /> */}
             <div className={style.main}>
                 <section className={style.subVisual}>
@@ -209,31 +209,31 @@ const AboutUs = (props) => {
                         <div className={style.flowIcons}>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m1} alt="お客様" />
+                                <img loading="lazy" decoding="async" src={m1} alt="お客様" />
                             </span>
                             <span className={style.flowLabel}>お客様</span>
                             </div>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m2} alt="営業マン" />
+                                <img loading="lazy" decoding="async" src={m2} alt="営業マン" />
                             </span>
                             <span className={style.flowLabel}>営業マン</span>
                             </div>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m3} alt="設計者" />
+                                <img loading="lazy" decoding="async" src={m3} alt="設計者" />
                             </span>
                             <span className={style.flowLabel}>設計者</span>
                             </div>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m4} alt="外構専門会社" />
+                                <img loading="lazy" decoding="async" src={m4} alt="外構専門会社" />
                             </span>
                             <span className={style.flowLabel}>外構専門<br/>会社</span>
                             </div>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m5} alt="職人" />
+                                <img loading="lazy" decoding="async" src={m5} alt="職人" />
                             </span>
                             <span className={style.flowLabel}>外注の職人</span>
                             </div>
@@ -277,25 +277,25 @@ const AboutUs = (props) => {
                         <div className={style.flowIcons}>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m1} alt="お客様" />
+                                <img loading="lazy" decoding="async" src={m1} alt="お客様" />
                             </span>
                             <span className={style.flowLabel}>お客様</span>
                             </div>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m2} alt="営業マン" />
+                                <img loading="lazy" decoding="async" src={m2} alt="営業マン" />
                             </span>
                             <span className={style.flowLabel}>営業マン</span>
                             </div>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m3} alt="設計者" />
+                                <img loading="lazy" decoding="async" src={m3} alt="設計者" />
                             </span>
                             <span className={style.flowLabel}>設計者</span>
                             </div>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m5} alt="外注の職人" />
+                                <img loading="lazy" decoding="async" src={m5} alt="外注の職人" />
                             </span>
                             <span className={style.flowLabel}>外注の職人</span>
                             </div>
@@ -335,19 +335,19 @@ const AboutUs = (props) => {
                         <div className={style.flowIcons}>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m1_hl} alt="お客様" />
+                                <img loading="lazy" decoding="async" src={m1_hl} alt="お客様" />
                             </span>
                             <span className={style.flowLabel}>お客様</span>
                             </div>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m3_hl} alt="設計者" />
+                                <img loading="lazy" decoding="async" src={m3_hl} alt="設計者" />
                             </span>
                             <span className={style.flowLabel}>設計者</span>
                             </div>
                             <div className={style.flowStep}>
                             <span className={style.flowIconCircle}>
-                                <img src={m5_hl} alt="自社職人" />
+                                <img loading="lazy" decoding="async" src={m5_hl} alt="自社職人" />
                             </span>
                             <span className={style.flowLabel}>自社職人</span>
                             </div>
@@ -412,31 +412,31 @@ const AboutUs = (props) => {
                     <div className={style.flowIcons}>
                         <div className={style.flowStep}>
                         <span className={style.flowIconCircle}>
-                            <img src={m1_hl} alt="お客様" />
+                            <img loading="lazy" decoding="async" src={m1_hl} alt="お客様" />
                         </span>
                         <span className={style.flowLabel}>お客様</span>
                         </div>
                         <div className={style.flowStep}>
                         <span className={style.flowIconCircle}>
-                            <img src={m2} alt="営業マン" />
+                            <img loading="lazy" decoding="async" src={m2} alt="営業マン" />
                         </span>
                         <span className={style.flowLabel}>営業マン</span>
                         </div>
                         <div className={style.flowStep}>
                         <span className={style.flowIconCircle}>
-                            <img src={m3} alt="設計者" />
+                            <img loading="lazy" decoding="async" src={m3} alt="設計者" />
                         </span>
                         <span className={style.flowLabel}>設計者</span>
                         </div>
                         <div className={style.flowStep}>
                         <span className={style.flowIconCircle}>
-                            <img src={m4} alt="外構専門会社" />
+                            <img loading="lazy" decoding="async" src={m4} alt="外構専門会社" />
                         </span>
                         <span className={style.flowLabel}>外構<br/>専門会社</span>
                         </div>
                         <div className={style.flowStep}>
                         <span className={style.flowIconCircle}>
-                            <img src={m5_hl} alt="職人" />
+                            <img loading="lazy" decoding="async" src={m5_hl} alt="職人" />
                         </span>
                         <span className={style.flowLabel}>職人</span>
                         </div>
@@ -509,13 +509,13 @@ const AboutUs = (props) => {
         
                     <div className={style.caseCardBody}>
                     <div className={style.caseRow}>
-                        <img src={m6} alt="悩み" />
+                        <img loading="lazy" decoding="async" src={m6} alt="悩んでいる人のイラスト" />
                         <p>理想はあるけど予算が合わない。予算内に収まるよう諦めるしかないかなぁ。</p>
                     </div>
         
                     <div className={style.caseAnswerBox}>
                         <p className={style.caseAnswerLabel}>
-                        <img src={m7} alt="bulb" /> セカンドオピニオン
+                        <img loading="lazy" decoding="async" src={m7} alt="" /> セカンドオピニオン
                         </p>
                         <p>
                         元のプランの魅力やお客様が大切にしたい部分は残しながら、素材・商品の選び方や施工方法、全体の予算配分を職人目線で見直しました。
@@ -523,11 +523,11 @@ const AboutUs = (props) => {
                     </div>
         
                     <div className={style.caseResultBox}>
-                        <img src={m8} alt="喜び" className={style.caseResultBoxImgLeft}/>
+                        <img loading="lazy" decoding="async" src={m8} alt="喜んでいる人のイラスト" className={style.caseResultBoxImgLeft}/>
                         <p>
                         ただ安くするために内容を削るのではなく、見た目や使い勝手を保ちながら予算を調整してもらえたことがうれしかった。諦めかけていた理想の外構を形にすることができ、相談して本当に良かった。
                         </p>
-                        <img src={m9} alt="喜び" className={style.caseResultBoxImgRight}/>
+                        <img loading="lazy" decoding="async" src={m9} alt="喜んでいる人のイラスト" className={style.caseResultBoxImgRight}/>
                     </div>
                     </div>
                 </div>
@@ -541,7 +541,7 @@ const AboutUs = (props) => {
         
                     <div className={style.caseCardBody}>
                     <div className={style.caseRow}>
-                        <img src={m6} alt="悩み" />
+                        <img loading="lazy" decoding="async" src={m6} alt="悩んでいる人のイラスト" />
                         <p>
                         新築に合わせてハウスメーカー経由で外構工事の見積もりを取得。総額は提示されたものの、どこにどれだけ費用がかかっているのか内訳が分かりづらく、「この金額が妥当なのか判断できない」という状態でした。
                         </p>
@@ -549,7 +549,7 @@ const AboutUs = (props) => {
         
                     <div className={style.caseAnswerBox}>
                         <p className={style.caseAnswerLabel}>
-                        <img src={m7} alt="bulb" /> セカンドオピニオン
+                        <img loading="lazy" decoding="async" src={m7} alt="" /> セカンドオピニオン
                         </p>
                         <p>
                         図面と見積もりを照らし合わせたところ、外構工事とは直接関係のない諸経費が金額に含まれていることが判明。また、フェンスの仕様が実際の生活動線とあまり合っていない可能性も見えてきました。
@@ -557,11 +557,11 @@ const AboutUs = (props) => {
                     </div>
         
                     <div className={style.caseResultBox}>
-                         <img src={m8} alt="喜び" className={style.caseResultBoxImgLeft}/>
+                         <img loading="lazy" decoding="async" src={m8} alt="喜んでいる人のイラスト" className={style.caseResultBoxImgLeft}/>
                         <p>
                         不要なオプションを整理し、素材のグレードを暮らし方に合わせて調整。総額を抑えながら、当初よりも使い勝手の良いプランに見直すことができました。
                         </p>
-                        <img src={m9} alt="喜び" className={style.caseResultBoxImgRight}/>
+                        <img loading="lazy" decoding="async" src={m9} alt="喜んでいる人のイラスト" className={style.caseResultBoxImgRight}/>
                     </div>
                     </div>
                 </div>
@@ -575,7 +575,7 @@ const AboutUs = (props) => {
         
                     <div className={style.caseCardBody}>
                     <div className={style.caseRow}>
-                        <img src={m6} alt="悩み" />
+                        <img loading="lazy" decoding="async" src={m6} alt="悩んでいる人のイラスト" />
                         <p>
                         見積金額が予算をやや超えており、どこを削るべきか自己判断できずにいました。「削ってはいけない部分まで削ってしまうのでは」という不安から、決断を先延ばしにしていました。
                         </p>
@@ -583,7 +583,7 @@ const AboutUs = (props) => {
         
                     <div className={style.caseAnswerBox}>
                         <p className={style.caseAnswerLabel}>
-                        <img src={m7} alt="bulb" /> セカンドオピニオン
+                        <img loading="lazy" decoding="async" src={m7} alt="" /> セカンドオピニオン
                         </p>
                         <p>
                         工事範囲全体を精査し、後から追加・変更しやすい部分と、今のタイミングでしっかり作っておくべき部分を整理。表面的な金額だけでなく、将来的なメンテナンスコストまで含めて検討しました。
@@ -591,11 +591,11 @@ const AboutUs = (props) => {
                     </div>
         
                     <div className={style.caseResultBox}>
-                         <img src={m8} alt="喜び" className={style.caseResultBoxImgLeft}/>
+                         <img loading="lazy" decoding="async" src={m8} alt="喜んでいる人のイラスト" className={style.caseResultBoxImgLeft}/>
                         <p>
                         「今削ってよい部分」と「今つくるべき部分」が明確になり、優先順位に納得した上で契約。予算内に収めながら、後悔のない選択ができました。
                         </p>
-                        <img src={m9} alt="喜び" className={style.caseResultBoxImgRight}/>
+                        <img loading="lazy" decoding="async" src={m9} alt="喜んでいる人のイラスト" className={style.caseResultBoxImgRight}/>
                     </div>
                     </div>
                 </div>

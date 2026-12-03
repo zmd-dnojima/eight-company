@@ -12,7 +12,7 @@ import { faEnvelope,faUser } from "@fortawesome/free-regular-svg-icons"
 
 import { faLine,faInstagram } from "@fortawesome/free-brands-svg-icons"
 
-import bnr from "../images/bnr.png";
+import bnr from "../images/bnr.webp";
 
 const FOOTER_LINKS = [
     { label: "ホーム", to: "/" },
@@ -62,7 +62,7 @@ const Footer = ({ isShortMode }) => {
                 </section>
                 <div className={style.bannerZone}>
                     <Link to="/wallwash/" className={style.bannerLink}>
-                        <img src={bnr} alt="塗装よりも安く早く外壁をキレイに 外壁洗浄専門店エイト" />
+                        <img loading="lazy" decoding="async" src={bnr} alt="塗装よりも安く早く外壁をキレイに 外壁洗浄専門店エイト" />
                     </Link>
                 </div>
                 </div>
@@ -73,7 +73,7 @@ const Footer = ({ isShortMode }) => {
             <div className={style.footerBottom}>
             <div className={style.contentWrap}>
                 <div className={style.footerInfo}>
-                <div className={style.logo}><img src={logo} alt="javascript" /></div>
+                <div className={style.logo}><img loading="lazy" decoding="async" src={logo} alt="株式会社エイトカンパニー" /></div>
                 <div className={style.infoT}>
                     <div>〒400-0104<br/>山梨県甲斐市龍地556-1</div>
                     <div>TEL : 0551-30-9062<br/>FAX : 0551-30-9063<br/>Phone : 070-3815-0008<br/>受付時間 : 08:30-17:30</div>

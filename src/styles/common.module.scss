@@ -507,7 +507,7 @@ $hero-left: #{"max(0px, 100% - 1440px)"}; // 画像の左端
     .contactSection {
         width: 100%;
         aspect-ratio: 1200 / 400; 
-        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/contact.jpg');
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/contact.webp');
         background-repeat: no-repeat;
         background-position: center center;
         background-size: cover;
@@ -1287,4 +1287,16 @@ form div{
         align-self: start;
         height: 102px; // 上段80px + ナビに22px被る
     }
+}
+
+// 見出しをh1にしても見た目は変えない
+.subVisual .txtWrap h1.txtArea { margin: 0; }
+
+.subHeader h1 {
+    margin: 16px 0;
+    color: #fff;
+    text-align: center;
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: 1.5;
 }

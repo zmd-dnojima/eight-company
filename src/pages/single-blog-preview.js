@@ -38,12 +38,12 @@ const SingleBlogPreview = () => {
         }
     }, [])
 
-    if (loading) return <Layout><p style={{textAlign: "center", padding: "50px"}}>下書きを読み込んでいます...</p></Layout>;
-    if (!blog) return <Layout><p style={{textAlign: "center", padding: "50px"}}>下書きデータが見つかりませんでした。</p></Layout>;
+    if (loading) return <Layout><Seo title="プレビュー" description="下書きプレビュー" noindex /><p style={{textAlign: "center", padding: "50px"}}>下書きを読み込んでいます...</p></Layout>;
+    if (!blog) return <Layout><Seo title="プレビュー" description="下書きプレビュー" noindex /><p style={{textAlign: "center", padding: "50px"}}>下書きデータが見つかりませんでした。</p></Layout>;
 
     return (
         <Layout>
-            <Seo title={`【プレビュー】${blog.title}`} description={blog.title} /> 
+            <Seo title={`【プレビュー】${blog.title}`} description={blog.title} noindex /> 
             <div className={style.subHeader}></div>
             <div className={style.singlePage}>
                 <div className={style.subContent}>

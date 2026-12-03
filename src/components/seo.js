@@ -2,22 +2,44 @@ import * as React from "react"
 import { Helmet } from "react-helmet"
 import { useLocation } from "@reach/router"
 import { useStaticQuery, graphql } from "gatsby"
+import socialCard from "../images/social-card.png"
 
-const SEO = ({ title, description }) => {
+// 検索エンジン向けの会社情報。フッターの表記と揃える
+const COMPANY = {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    name: "株式会社エイトカンパニー",
+    url: "https://eight-company.com/",
+    telephone: "+81-551-30-9062",
+    faxNumber: "+81-551-30-9063",
+    address: {
+        "@type": "PostalAddress",
+        postalCode: "400-0104",
+        addressRegion: "山梨県",
+        addressLocality: "甲斐市",
+        streetAddress: "龍地556-1",
+        addressCountry: "JP",
+    },
+    areaServed: "山梨県",
+    sameAs: ["https://www.instagram.com/eight.company8"],
+}
+
+const SEO = ({ title, description, noindex }) => {
     const { pathname } = useLocation()
     const { site } = useStaticQuery(query)
     const {
         defaultTitle,
         defaultDescription,
-        defaultImage,
         siteUrl,
     } = site.siteMetadata
+    const pageUrl = new URL(pathname.replace(/\/?$/, "/"), siteUrl).href
     const seo = {
         title: title || defaultTitle,
         description: description || defaultDescription,
-        image: defaultImage,
-        url: `${siteUrl}${pathname}`,
-        canonical: `${siteUrl}${pathname}`
+        // LINEなどは https から始まるURLでないと画像を読めない
+        image: new URL(socialCard, siteUrl).href,
+        url: pageUrl,
+        canonical: pageUrl
     }
     return (
         <Helmet>
@@ -26,30 +48,23 @@ const SEO = ({ title, description }) => {
             <meta charSet="utf-8" />
 
             <title>{title}</title>
-            <meta name="robots"></meta>
+            {noindex && <meta name="robots" content="noindex" />}
             <meta name="description" content={description} />
-            <meta name="image" content={defaultImage} />   
+            <meta name="image" content={seo.image} />
             <link rel="canonical" href={seo.canonical} />
 
             {seo.title && <meta property="og:title" content={seo.title} />}
             {seo.description && <meta property="og:description" content={seo.description} />}
             {seo.url && <meta property="og:url" content={seo.url} />}
-            {seo.image && <meta property="og:image" content={seo.image} />}
+            <meta property="og:image" content={seo.image} />
+            <meta property="og:type" content="website" />
+            <meta name="twitter:card" content="summary_large_image" />
 
-            <script type="application/javascript">
-            {`
-                {
-                (function(d) {
-                var config = {
-                kitId: 'cxc5abt',
-                scriptTimeout: 3000,
-                async: true
-                },
-                h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-                })(document);
-                }
-            `}
-          </script>
+            {pathname === "/" && (
+                <script type="application/ld+json">
+                    {JSON.stringify({ ...COMPANY, description: seo.description, image: seo.image })}
+                </script>
+            )}
         </Helmet>
     )
 }
@@ -62,7 +77,6 @@ const query = graphql`
       siteMetadata {
         defaultTitle
         defaultDescription
-        defaultImage
         siteUrl
       }
     }

@@ -1075,3 +1075,9 @@
 .price_1,
 .price_2,
 .price_3 { border-radius: $radius; }
+
+// 見出しをh1にしても見た目は変えない
+h1.mvname {
+    font-weight: 800;
+    line-height: 1.8rem;
+}

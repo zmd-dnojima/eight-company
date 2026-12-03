@@ -124,13 +124,13 @@ const Service = (props) => {
         
         <Layout>
             
-            <Seo title="株式会社エイトカンパニー" description="株式会社エイトカンパニー | 事業内容" />
+            <Seo title="事業内容｜山梨の外構・エクステリア工事｜株式会社エイトカンパニー" description="株式会社エイトカンパニーの事業内容。山梨県で外構工事の設計施工、お庭のリフォーム、修繕、メンテナンスを承ります。" />
             {/* <Loader /> */}
             <div className={style.main}>
                 <section className={style.subVisual}>
                     {/* <StaticImage src="../images/top.jpg" alt="main" placeholder="blurred" quality ={90} /> */}
                     <div className={style.txtWrap}>
-                        <div className={style.txtArea}><span>SERVICE</span><br/>事業内容</div>
+                        <h1 className={style.txtArea}><span>SERVICE</span><br/>事業内容</h1>
                     </div>
                 </section>
                 <Breadcrumb items={[{ label: "事業内容" }]} />
@@ -150,7 +150,7 @@ const Service = (props) => {
                                     {dept.items.map((item) => (
                                         <div key={item.title} className={style.serviceRow}>
                                             <div className={style.serviceImageZone}>
-                                                <img src={item.img} alt={item.title} />
+                                                <img loading="lazy" decoding="async" src={item.img} alt={item.title} />
                                             </div>
                                             <div className={style.serviceTextZone}>
                                                 <h3 className={style.serviceItemTitle}>{item.title}</h3>
@@ -198,7 +198,7 @@ const Service = (props) => {
 
                         {/* 右側：地図イラストエリア */}
                         <div className={style.areaImageZone}>
-                            <img src={area} alt="山梨県全域対応エリアマップ" />
+                            <img loading="lazy" decoding="async" src={area} alt="山梨県全域対応エリアマップ" />
                         </div>
 
                     </div>
@@ -219,7 +219,7 @@ const Service = (props) => {
                                             {/* 左側：アイコンゾーン（全体をリンク化） */}
                                             <div className={style.flowIconZone}>
                                                 <div className={style.flowIconWrapper}>
-                                                    <img src={item.icon} alt={`${item.title}のアイコン`} />
+                                                    <img loading="lazy" decoding="async" src={item.icon} alt={`${item.title}のアイコン`} />
                                                 </div>
                                             </div>
                                             

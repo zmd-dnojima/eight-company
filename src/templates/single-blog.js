@@ -20,6 +20,21 @@ dayjs.extend(utc)
 dayjs.extend(timezone)
 
  
+// 説明文は本文の冒頭を使う。本文が無い記事はタイトル
+const excerpt = ({ content, title }) => {
+    const text = (content || "")
+        .replace(/<[^>]*>/g, " ")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, '"')
+        .replace(/\s+/g, " ")
+        .trim()
+    if (!text) return title
+    return text.length > 100 ? `${text.slice(0, 100)}…` : text
+}
+
 const SingleBlog = (props) => {   
     //const tagsString = props.data.microcmsArticles.category[0].name
     const siteUrl = useLocation().href;
@@ -41,7 +56,7 @@ const SingleBlog = (props) => {
         // 💡【修正】URLのパス（/blog/j41-ie5skyfs）から、直接記事のIDを引っこ抜く
         // window.location.pathname は「/blog/j41-ie5skyfs」を返します
         const pathSegments = window.location.pathname.split('/')
-        const actualBlogId = pathSegments[pathSegments.length - 1] || blog?.blogId;
+        const actualBlogId = pathSegments.filter(Boolean).pop() || blog?.blogId;
 
         // previewKey と 記事のID が両方揃っている場合だけ実行
         if (previewKey && actualBlogId) {
@@ -74,7 +89,7 @@ const SingleBlog = (props) => {
 
     return(
       <Layout>
-            <Seo title={props.data.microcmsBlog.title} description={props.data.microcmsBlog.title} /> 
+            <Seo title={`${props.data.microcmsBlog.title}｜株式会社エイトカンパニー`} description={excerpt(props.data.microcmsBlog)} /> 
             <div className={style.subHeader}>
                 
             </div>
@@ -100,7 +115,7 @@ const SingleBlog = (props) => {
                                 <div className={style.postNavCard}>
                                     {post.thumbnail && (
                                         <div className={style.postNavImage}>
-                                            <img src={microcmsImage(post.thumbnail.url, 600)} alt="" />
+                                            <img loading="lazy" decoding="async" src={microcmsImage(post.thumbnail.url, 600)} alt={post.title} />
                                         </div>
                                     )}
                                     <div className={style.postNavDate}>{dayjs(post.date).tz("Asia/Tokyo").format("YYYY年MM月DD日")}</div>

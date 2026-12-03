@@ -108,24 +108,24 @@ const Index = (props) => {
         
         <Layout hideContact={true}>
             
-            <Seo title="外壁洗浄専門店エイト" description="外壁洗浄専門店エイト | ホーム" />
+            <Seo title="外壁洗浄専門店エイト｜株式会社エイトカンパニー" description="外壁洗浄専門店エイト。塗装よりも安く早く、外壁をきれいにします。株式会社エイトカンパニーが運営しています。" />
             {/* <Loader /> */}
             <div className={style.main}>
 
 
                 <div className={style.mainVisual}>
-                    <div className={style.sbn1}><img src={sbn1} alt="javascript" /></div>
-                    <div className={style.sbn2}><img src={sbn2} alt="javascript" /></div>
+                    <div className={style.sbn1}><img src={sbn1} alt="" /></div>
+                    <div className={style.sbn2}><img src={sbn2} alt="" /></div>
                     <div className={style.contentWrap}>
                     <div className={style.mainInner}>
                         
                         <div className={style.txtArea}>
-                            <div className={style.mvtx2}><img src={mvtx2} alt="javascript" /></div>
-                            <div className={style.mvname}>外壁洗浄専門店 エイト</div>
+                            <div className={style.mvtx2}><img src={mvtx2} alt="塗装よりも安く早く外壁をキレイに" /></div>
+                            <h1 className={style.mvname}>外壁洗浄専門店 エイト</h1>
                         </div>
                         <div className={style.logo}>
                             {/* <img src={mvtx1} alt="javascript" className={style.mvtx1}/> */}
-                            <img src={logo} alt="javascript" />
+                            <img src={logo} alt="ブラシを持った外壁洗浄専門店エイトのキャラクター" />
                         </div>
                     </div>
                     </div>
@@ -145,12 +145,12 @@ const Index = (props) => {
 
 
                 <div className={style.feature01}>
-                    <div className={style.ab_home_1}><img src={home1} alt="home" /></div>
+                    <div className={style.ab_home_1}><img loading="lazy" decoding="async" src={home1} alt="" /></div>
                     {/* <div className={style.title_en}><img src={tx1} alt="EXTERIOR WALL CLEANING" /></div> */}
                     <div className={style.contentWrap}>
                         <div className={style.title_jp}>外壁洗浄<span>とは</span></div>
                         <div className={style.grid_2}>
-                            <div className={style.grid_imgArea}><StaticImage src="../images/wash/p1.png" alt="beforeAfter" placeholder="blurred" quality ={90} /></div>
+                            <div className={style.grid_imgArea}><StaticImage src="../images/wash/p1.png" alt="外壁洗浄の施工前と施工後の比較" placeholder="blurred" quality ={90} /></div>
                             <div className={style.grid_txtArea}>
                                 
                                 <p className={style.sub_title}>気になる外壁の<span>汚れやカビ</span>...解決策は塗装だけだと思っていませんか？</p>
@@ -162,8 +162,8 @@ const Index = (props) => {
                 </div>
 
                 <div className={style.feature02}>
-                    <div className={style.ab_home_2}><img src={home2} alt="home" /></div>
-                    <div className={style.ab_home_3}><img src={home3} alt="home" /></div>
+                    <div className={style.ab_home_2}><img loading="lazy" decoding="async" src={home2} alt="" /></div>
+                    <div className={style.ab_home_3}><img loading="lazy" decoding="async" src={home3} alt="" /></div>
                     {/* <div className={style.title_en}><img src={tx2} alt="EXTERIOR CLEANING" /></div> */}
                     <div className={style.contentWrap}>
                         <div className={style.titleWrap}>
@@ -177,7 +177,7 @@ const Index = (props) => {
                                 <p>エクステリア（外構）の洗浄も承ります。お庭や玄関アプローチ、駐車場、バルコニー/テラス、カーポートなど、外観全体を美しく保っために、細部まで丁寧に洗浄します。
 プロの技術と経験を活かし、エクステリアの美しさを引き出します。</p>
                             </div>
-                            <div className={style.grid_imgArea}><StaticImage src="../images/wash/p2.png" alt="beforeAfter" placeholder="blurred" quality ={90} /></div>
+                            <div className={style.grid_imgArea}><StaticImage src="../images/wash/p2.png" alt="駐車場の洗浄の施工前と施工後の比較" placeholder="blurred" quality ={90} /></div>
                         </div>
                     </div>
                 </div>
@@ -191,22 +191,22 @@ const Index = (props) => {
                         <div className={style.grid_auto}>
                             
                             <div className={style.featureCard}>
-                                <div className={style.grid_imgArea}><img src={merit1} alt="merit1" /></div>
+                                <div className={style.grid_imgArea}><img loading="lazy" decoding="async" src={merit1} alt="きれいになった家のイラスト" /></div>
                                 <div className={style.sub_title}>カビ、コケ、各種菌を除去</div>
                                 <div>外壁を傷めないように優しい手洗い洗浄を行いながら、除菌・殺菌効果も兼ね備えています。これにより、カビやコケ、各種菌をしっかりと除去し、清潔な外壁を保ちます。</div>
                             </div>
                             <div className={style.featureCard}>
-                                <div className={style.grid_imgArea}><img src={merit2} alt="merit2" /></div>
+                                <div className={style.grid_imgArea}><img loading="lazy" decoding="async" src={merit2} alt="費用のイラスト" /></div>
                                 <div className={style.sub_title}>塗装より圧倒的に安い</div>
                                 <div>塗装に比べて圧倒的にコストが抑えられます。高額な塗装を諦める前に、まずは洗浄サービスをお試しください。</div>
                             </div>
                             <div className={style.featureCard}>
-                                <div className={style.grid_imgArea}><img src={merit3} alt="merit3" /></div>
+                                <div className={style.grid_imgArea}><img loading="lazy" decoding="async" src={merit3} alt="足場が不要であることを示すイラスト" /></div>
                                 <div className={style.sub_title}>足場不要</div>
                                 <div>通常の塗装工事と異なり、、足場を組む必要がありません。これにより、作業時間と費用の両方を節約することができます。</div>
                             </div>
                             <div className={style.featureCard}>
-                                <div className={style.grid_imgArea}><img src={merit5} alt="merit5" /></div>
+                                <div className={style.grid_imgArea}><img loading="lazy" decoding="async" src={merit5} alt="騒音が少ないことを示すイラスト" /></div>
                                 <div className={style.sub_title}>騒⾳/⾶散がない</div>
                                 <div>⾼圧洗浄機を使⽤しないため近隣への⾶散や騒⾳の⼼配はありません。</div>
                             </div>
@@ -276,12 +276,12 @@ const Index = (props) => {
                                     disableOnInteraction: false,
                                 }}
                             >
-                                <SwiperSlide><StaticImage src="../images/wash/bf1.jpg" alt="bf1" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf2.jpg" alt="bf2" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf3.jpg" alt="bf3" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf1.jpg" alt="bf1" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf2.jpg" alt="bf2" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf3.jpg" alt="bf3" placeholder="blurred" quality ={90} /></SwiperSlide>
+                                <SwiperSlide><StaticImage src="../images/wash/bf1.jpg" alt="外壁の汚れを落とした施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
+                                <SwiperSlide><StaticImage src="../images/wash/bf2.jpg" alt="玄関まわりの外壁の施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
+                                <SwiperSlide><StaticImage src="../images/wash/bf3.jpg" alt="窓の庇の汚れを落とした施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
+                                <SwiperSlide><StaticImage src="../images/wash/bf1.jpg" alt="外壁の汚れを落とした施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
+                                <SwiperSlide><StaticImage src="../images/wash/bf2.jpg" alt="玄関まわりの外壁の施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
+                                <SwiperSlide><StaticImage src="../images/wash/bf3.jpg" alt="窓の庇の汚れを落とした施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
                             </Swiper>
 
                         </div>
@@ -302,7 +302,7 @@ const Index = (props) => {
                                         <div className={style.flowCardInner}>
                                             <div className={style.flowIconZone}>
                                                 <div className={style.flowIconWrapper}>
-                                                    <img src={item.icon} alt={`${item.title}のアイコン`} />
+                                                    <img loading="lazy" decoding="async" src={item.icon} alt={`${item.title}のアイコン`} />
                                                 </div>
                                             </div>
                                             <div className={style.flowTextZone}>
@@ -332,7 +332,7 @@ const Index = (props) => {
                         <div className={style.title_en}>FREE</div>
                         <div className={style.gridArea}>                    
                             <div className={style.grid_img}>
-                                <img src={free} alt="無料" />
+                                <img loading="lazy" decoding="async" src={free} alt="無料" />
                             </div>
                             <div className={style.grid_txt}>
                                 <div className={style.titleWrap}>

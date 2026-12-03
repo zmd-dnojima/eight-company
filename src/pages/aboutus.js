@@ -31,13 +31,13 @@ const AboutUs = (props) => {
         
         <Layout>
             
-            <Seo title="株式会社エイトカンパニー" description="株式会社エイトカンパニー | 私たちについて" />
+            <Seo title="私たちについて｜株式会社エイトカンパニー" description="山梨県の外構・エクステリア専門店、株式会社エイトカンパニーの代表あいさつと、私たちが大切にしていることをご紹介します。" />
             {/* <Loader /> */}
             <div className={style.main}>
                 <section className={style.subVisual}>
                     {/* <StaticImage src="../images/top.jpg" alt="main" placeholder="blurred" quality ={90} /> */}
                     <div className={style.txtWrap}>
-                        <div className={style.txtArea}><span>ABOUT US</span><br/>私たちについて</div>
+                        <h1 className={style.txtArea}><span>ABOUT US</span><br/>私たちについて</h1>
                     </div>
                 </section>
                 <Breadcrumb items={[{ label: "私たちについて" }]} />

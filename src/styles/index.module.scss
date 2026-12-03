@@ -29,7 +29,7 @@
     @media (max-width: $break-s) {
       aspect-ratio: 1200 / 800; 
     }
-    background: url('../images/top.jpg');
+    background: url('../images/top.webp');
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -1125,4 +1125,15 @@ main .uspMedia div.uspImgMain {
 // 紺のカードが背景に沈まないように影を強める
 .aboutServiceSection .infoCard {
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4);
+}
+
+// 見出しをh1にしても行の高さは変えない
+.mainVisual .txtWrap h1.txtArea {
+  margin: 0;
+  line-height: 1.8rem;
+}
+
+// スマホには小さい画像を配信する
+@media (max-width: $break-s) {
+  .mainVisual { background-image: url('../images/top-sp.webp'); }
 }
