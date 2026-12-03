@@ -33,35 +33,20 @@ const SingleBlog = (props) => {
         const pathSegments = window.location.pathname.split('/')
         const actualBlogId = pathSegments[pathSegments.length - 1] || blog?.blogId;
 
-        console.log("--- プレビューデバッグ ---");
-        console.log("previewKey (合言葉):", previewKey);
-        console.log("blogオブジェクト全体:", blog);
-        console.log("判別した記事のID (blogId):", actualBlogId);
-
         // previewKey と 記事のID が両方揃っている場合だけ実行
         if (previewKey && actualBlogId) {
-            const fetchUrl = `https://eightcompany.microcms.io/api/v1/blog/${actualBlogId}?draftKey=${previewKey}`;
-            console.log("実際に叩きにいくURL:", fetchUrl);
-
-            fetch(fetchUrl, {
-                headers: {
-                    "X-MICROCMS-API-KEY": "JAacUj2wNeGxPP0s8LpnXImw8YqtmngM3z0J",
-                },
-            })
+            const params = new URLSearchParams({ contentId: actualBlogId, previewKey })
+            fetch(`/.netlify/functions/preview?${params}`)
             .then((res) => {
-                console.log("microCMSからのレスポンス状態(status):", res.status); 
                 if (!res.ok) {
                     throw new Error(`サーバーエラー: ステータスコード ${res.status}`);
                 }
                 return res.json();
             })
             .then((data) => {
-                console.log("無事に取得できた下書きデータ:", data);
                 setBlog(data) // 画面を書き換える
             })
             .catch((err) => console.error("エラーが発生しました:", err))
-        } else {
-            console.log("条件（previewKey または 記事のID）が揃わなかったため、fetchされませんでした。");
         }
     }, [blog?.blogId])
     // ==========================================================================

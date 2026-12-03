@@ -9,6 +9,14 @@ require("dotenv").config({
 })
 
 module.exports = {
+  // gatsby develop でも下書きプレビューを動かす（本番は Netlify Functions）
+  developMiddleware: app => {
+    const { handler } = require("./netlify/functions/preview")
+    app.get("/.netlify/functions/preview", async (req, res) => {
+      const result = await handler({ queryStringParameters: req.query })
+      res.status(result.statusCode).set(result.headers).send(result.body)
+    })
+  },
   trailingSlash: "never", // 👈 これを追記（フォルダ化を禁止する魔法のオプションです）
   siteMetadata: {
     defaultTitle: `株式会社エイトカンパニー`,
@@ -70,7 +78,7 @@ module.exports = {
     {
       resolve: 'gatsby-source-microcms',
       options: {
-        apiKey: 'JAacUj2wNeGxPP0s8LpnXImw8YqtmngM3z0J',
+        apiKey: process.env.MICROCMS_API_KEY,
         serviceId: process.env.MICROCMS_SERVICE_ID,
         apis: [
           {

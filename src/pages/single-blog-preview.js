@@ -18,12 +18,12 @@ const SingleBlogPreview = () => {
         const contentId = searchParams.get("contentId") // 💡ここがポイント
 
         if (previewKey && contentId) {
-            fetch(`https://eightcompany.microcms.io/api/v1/blog/${contentId}?draftKey=${previewKey}`, {
-                headers: {
-                    "X-MICROCMS-API-KEY": "JAacUj2wNeGxPP0s8LpnXImw8YqtmngM3z0J",
-                },
+            const params = new URLSearchParams({ contentId, previewKey })
+            fetch(`/.netlify/functions/preview?${params}`)
+            .then((res) => {
+                if (!res.ok) throw new Error(`ステータスコード ${res.status}`)
+                return res.json()
             })
-            .then((res) => res.json())
             .then((data) => {
                 setBlog(data)
                 setLoading(false)
