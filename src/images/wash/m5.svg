@@ -9,7 +9,7 @@
 
       .st1 {
         fill: none;
-        stroke: #fe0000;
+        stroke: #EC6643;
         stroke-linecap: round;
         stroke-linejoin: round;
         stroke-width: 14.2px;

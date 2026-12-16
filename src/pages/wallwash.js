@@ -7,13 +7,6 @@ import { GatsbyImage, StaticImage } from "gatsby-plugin-image"
 import { motion, useAnimate, useMotionValueEvent, useScroll, useInView } from "framer-motion"
 //import * as Scroll from 'react-scroll'
 
-import SwiperCore, { Autoplay, EffectFade, Navigation, Pagination, Keyboard, FreeMode, EffectCards, Thumbs } from 'swiper'
-import { Swiper, SwiperSlide, useSwiper } from 'swiper/react'
-import 'swiper/css/bundle'
-import "swiper/swiper.min.css"
-import "swiper/css/navigation"
-import "swiper/css/pagination"
-import "swiper/css/free-mode"
 
 //bootstrap
 //import Accordion from 'react-bootstrap/Accordion';
@@ -22,34 +15,51 @@ import { Accordion } from 'react-bootstrap';
 
 //fontswesome
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronRight, faPhone,faPlus,faChevronDown } from "@fortawesome/free-solid-svg-icons"
+import { faChevronRight, faPhone,faChevronDown } from "@fortawesome/free-solid-svg-icons"
 import { faEnvelope,faUser } from "@fortawesome/free-regular-svg-icons"
 import { faLine, faInstagram } from "@fortawesome/free-brands-svg-icons"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import Loader from "../components/loader"
-import SwiperLoop from "../components/swiperloop"
 import * as style from "../styles/wash.module.scss"  
 
 import logo from '../images/wash/logo.svg'
-import home1 from '../images/wash/home_1.svg'
-import home2 from '../images/wash/home_2.svg'
-import home3 from '../images/wash/home_3.svg'
 import merit1 from '../images/wash/m1.svg'
 import merit2 from '../images/wash/m2.svg'
 import merit3 from '../images/wash/m3.svg'
 import merit5 from '../images/wash/m5.svg'
-import sbn1 from '../images/wash/sbn1.svg'
-import sbn2 from '../images/wash/sbn2.svg'
 import mvtx1 from '../images/wash/mvtx1.svg'
-import mvtx2 from '../images/wash/mvtx2.svg'
 
-import free from '../images/wash/p3.png'
+import BeforeAfter from "../components/beforeafter"
+import CaseSlider from "../components/caseslider"
+import SectionBubbles from "../components/sectionbubbles"
+import * as common from "../styles/common.module.scss"
+import FlowSteps from "../components/flowsteps"
+import sliderBefore from "../images/wash/p2-before-fit.webp"
+import sliderAfter from "../images/wash/p2-after-fit.webp"
+import photoBefore from '../images/wash/p-before.webp'
+import photoAfter from '../images/wash/p-after.webp'
+import freeSample from '../images/wash/p3.png'
+import flowOtoiawase from '../images/wash/otoiawase.png'
+import flowShakehands from '../images/wash/shakehands.png'
+import flowFreeWork from '../images/wash/free-work.webp'
 import f1 from "../images/wash/flow1.svg"
 import f2 from "../images/wash/flow2.svg"
 import f3 from "../images/wash/flow3.svg"
 import f4 from "../images/wash/flow4.svg"
+
+// エクステリア洗浄の単価
+const exteriorPrices = [
+    ["バルコニー床", "¥400〜/㎡"],
+    ["玄関アプローチ", "¥500〜/㎡"],
+    ["駐車場", "¥500〜/㎡"],
+    ["塀", "¥500〜/㎡"],
+    ["玄関タイル", "¥600〜/㎡"],
+    ["カーポート", "¥1,000〜/㎡"],
+    ["ソーラーパネル", "¥1,000〜/㎡"],
+    ["その他部分洗浄", "応相談"],
+]
 
 const faqList = [
     { q: "対応可能エリアはどこですか？", a: "ご住所が対応可能エリアか、お気軽にお問い合わせください。また出張無料エリア（山梨県甲府市、甲斐市、昭和町、中央市、韮崎市、笛吹市、南アルプス市）ほかは別途交通費がかかります。" },
@@ -70,27 +80,48 @@ const faqList = [
     { q: "施工中は、洗濯物などはどうしたらいいですか？", a: "洗濯物に関しては、施工中は部屋の中に干していただくようお願いしています。水を使用するため、家の中に水が入らないよう、すべての窓を閉めていただくようお願いいたします。万が一飛散があっては困りますので、しばらくの間、少し息苦しく感じるかもしれませんが、ご協力をお願いいたします。" },
 ];
 
+// シャボン玉: [左%, 上%, 直径px, 1往復の秒数, 開始位置の秒]
+const bubbles = [
+    [3, 18, 120, 11, 2], [9, 68, 54, 8, 5], [16, 8, 36, 7, 1], [24, 80, 90, 12, 7],
+    [33, 20, 22, 6, 3], [41, 74, 40, 9, 4], [48, 6, 70, 10, 8], [53, 48, 26, 7, 2],
+    [60, 82, 60, 11, 6], [67, 14, 30, 8, 0], [75, 62, 20, 6, 4], [82, 7, 100, 13, 9],
+    [88, 74, 110, 12, 3], [93, 36, 46, 9, 6], [1, 45, 24, 7, 4], [71, 40, 44, 10, 1],
+    [12, 38, 18, 6, 2], [20, 55, 64, 11, 9], [28, 44, 30, 8, 5], [37, 90, 76, 12, 2],
+    [45, 30, 18, 6, 1], [50, 84, 28, 7, 6], [57, 5, 22, 7, 3], [63, 56, 38, 9, 7],
+    [70, 88, 18, 6, 5], [78, 28, 56, 10, 8], [84, 52, 24, 7, 2], [96, 12, 64, 11, 5],
+    [95, 62, 28, 8, 1], [6, 90, 34, 9, 3],
+];
+
 const flowSteps = [
         {
             step: "STEP 1",
+            image: flowOtoiawase,
+            imageAlt: "スマートフォンで問い合わせをしているところ",
             icon:f1,
             title: "お問い合わせ",
             desc: "お試し洗浄、お見積もり無料で行います！お写真での診断もございます。まずはお気軽にお問い合わせください。"
         },
         {
             step: "STEP 2",
+            image: freeSample,
+            imageAlt: "洗浄した部分だけ白くきれいになった外壁の比較",
+            contain: true,
             icon:f2,
             title: "現地調査・お試し施工",
             desc: "現地にお伺いし、外壁の状況を調査します。1㎡程度でお試し施工を行い、汚れがドコまで落ちるか体験していただけます。"
         },
         {
             step: "STEP 3",
+            image: flowShakehands,
+            imageAlt: "握手をしている様子",
             title: "見積書発行・ご契約",
             icon:f3,
             desc: "お見積内容にご納得いただけましたらご契約後、施工日を確定いたします。"
         },
         {
             step: "STEP 4",
+            image: flowFreeWork,
+            imageAlt: "スタッフが外壁を洗浄している様子",
             title: "施工、完了確認",
             icon:f4,
             desc: "施工スタッフがお伺いし、丁寧に施工実施いたします。作業完了後、完了確認をしていただいてご請求となります。作業完了後も万が一問題があれば迅速に対応させていただきますので、ご不明点やご要望がございましたら、お気軽にお知らせください。"
@@ -111,49 +142,71 @@ const Index = (props) => {
             <Seo title="外壁洗浄専門店エイト｜株式会社エイトカンパニー" description="外壁洗浄専門店エイト。塗装よりも安く早く、外壁をきれいにします。株式会社エイトカンパニーが運営しています。" />
             {/* <Loader /> */}
             <div className={style.main}>
+                {/* メインビジュアルの文字に使う分だけ読み込む */}
+                <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&display=swap&text=${encodeURIComponent("塗装より安く早外壁をキレイに")}`} />
 
 
                 <div className={style.mainVisual}>
-                    <div className={style.sbn1}><img src={sbn1} alt="" /></div>
-                    <div className={style.sbn2}><img src={sbn2} alt="" /></div>
+                    <div className={style.bubbles} aria-hidden="true">
+                        {bubbles.map(([left, top, size, duration, delay], index) => (
+                            <span
+                                key={index}
+                                className={style.bubble}
+                                style={{
+                                    left: `${left}%`,
+                                    top: `${top}%`,
+                                    "--size": `${size}px`,
+                                    animationDuration: `${duration}s`,
+                                    animationDelay: `-${delay}s`,
+                                }}
+                            />
+                        ))}
+                    </div>
                     <div className={style.contentWrap}>
                     <div className={style.mainInner}>
                         
                         <div className={style.txtArea}>
-                            <div className={style.mvtx2}><img src={mvtx2} alt="塗装よりも安く早く外壁をキレイに" /></div>
+                            <p className={style.catchLine}>
+                                <span className={style.catchBig}>塗装</span>
+                                <span className={style.catchSmall}>より</span>
+                                <span className={`${style.catchBig} ${style.catchOutline}`}>安く早く</span>
+                            </p>
+                            <p className={style.catchLine}>
+                                <span className={style.catchWall}>外壁</span>
+                                <span className={style.catchMid}>を</span>
+                                <span className={`${style.catchWall} ${style.catchOrange}`}>キレイ</span>
+                                <span className={`${style.catchMid} ${style.catchOrange}`}>に</span>
+                            </p>
                             <h1 className={style.mvname}>外壁洗浄専門店 エイト</h1>
                         </div>
-                        <div className={style.logo}>
-                            {/* <img src={mvtx1} alt="javascript" className={style.mvtx1}/> */}
-                            <img src={logo} alt="ブラシを持った外壁洗浄専門店エイトのキャラクター" />
+                        <div className={style.compare}>
+                            <figure>
+                                <img src={photoBefore} alt="洗浄前の外壁。黒ずみや緑色の汚れが付いている" />
+                                <figcaption>BEFORE<span>洗浄前</span></figcaption>
+                            </figure>
+                            <div className={style.afterWrap}>
+                                <figure className={style.compareAfter}>
+                                <img src={photoAfter} alt="洗浄後の白くきれいになった外壁" />
+                                <figcaption>AFTER<span>洗浄後</span></figcaption>
+                            </figure>
+                                <img className={style.mascot} src={logo} alt="ブラシを持った外壁洗浄専門店エイトのキャラクター" />
+                                <span className={style.mascotName}>エイトくん</span>
+                                <div className={style.speech}><img src={mvtx1} alt="まるで新築気分♪" /></div>
+                            </div>
                         </div>
                     </div>
                     </div>
                 </div>
-
-                <div className={style.usp}>
-                    <div className={style.contentWrap}>
-                        <h3>試し洗浄、お見積もり無料で行います！</h3>
-                        <div className={style.ctaWrap}>
-                            <div className={`${style.hdr_btn} ${style.btn_line}`}><a href="https://lin.ee/hcoA4qn" target="_blank"><FontAwesomeIcon icon={faLine} size="1x"/><span> LINEで友達登録</span></a></div>
-                            <div className={`${style.hdr_btn} ${style.btn_phone}`}><a href="tel:070-3815-0008"><FontAwesomeIcon icon={faPhone} size="1x"/><span> 電話</span></a></div>
-                            {/* <div className={`${style.hdr_btn} ${style.btn_mail}`}><Link to="/contact" className={`${(location.pathname == "/contact/" ? style.selected : '')}`}><FontAwesomeIcon icon={faEnvelope} size="1x"/><span> メールフォーム</span></Link></div> */}
-                        </div>
-                    </div>
-                </div>
-    
-
 
                 <div className={style.feature01}>
-                    <div className={style.ab_home_1}><img loading="lazy" decoding="async" src={home1} alt="" /></div>
+                    <SectionBubbles />
                     {/* <div className={style.title_en}><img src={tx1} alt="EXTERIOR WALL CLEANING" /></div> */}
                     <div className={style.contentWrap}>
-                        <div className={style.title_jp}>外壁洗浄<span>とは</span></div>
                         <div className={style.grid_2}>
-                            <div className={style.grid_imgArea}><StaticImage src="../images/wash/p1.png" alt="外壁洗浄の施工前と施工後の比較" placeholder="blurred" quality ={90} /></div>
+                            <div className={style.grid_imgArea}><BeforeAfter before={sliderBefore} after={sliderAfter} alt="外壁洗浄の施工例" /></div>
                             <div className={style.grid_txtArea}>
                                 
-                                <p className={style.sub_title}>気になる外壁の<span>汚れやカビ</span>...解決策は塗装だけだと思っていませんか？</p>
+                                <p className={style.sub_title}>気になる外壁の<span>汚れやカビ</span>...<br />解決策は塗装だけだと思っていませんか？</p>
                                 <p>外壁は新築から5年も経過すると、カビやコケ、藻などで黒ずんだり緑色の汚れが目立ってきます。塗装の塗り替えをしなくても、<span>洗浄だけで驚くほど美しくよみがえります。</span>特に塗り壁などの仕上げ材は汚れがっきやすいため、定期的な「洗浄」で常に清潔で美しい状態を維持することが重要です。
 経験豊富なスタッフが、専門的な技術と最新の設備を使用して、外壁の汚れやカビを<span>早く！安く！きれいに！</span>除去します。外壁を傷めない優しい手洗い洗浄を実施しているため、建物に優しいケアを提供します。</p>
                             </div>
@@ -162,14 +215,9 @@ const Index = (props) => {
                 </div>
 
                 <div className={style.feature02}>
-                    <div className={style.ab_home_2}><img loading="lazy" decoding="async" src={home2} alt="" /></div>
-                    <div className={style.ab_home_3}><img loading="lazy" decoding="async" src={home3} alt="" /></div>
+                    <SectionBubbles />
                     {/* <div className={style.title_en}><img src={tx2} alt="EXTERIOR CLEANING" /></div> */}
                     <div className={style.contentWrap}>
-                        <div className={style.titleWrap}>
-                            <div className={style.title_en}>Exterior Cleaning</div>
-                            <div className={style.title_jp}>エクステリア洗浄とは</div>
-                        </div>
                         <div className={style.grid_2}>
                             
                             <div className={style.grid_txtArea}>
@@ -184,10 +232,12 @@ const Index = (props) => {
 
                 <div className={style.merit}>
                     <div className={style.contentWrap}>
+                        <div className={style.meritLayout}>
                         <div className={style.titleWrap}>
                             <div className={style.title_en}>Merit</div>
                             <div className={style.title_jp}>エイトの外壁洗浄</div>
                         </div>
+                        <img className={style.meritMascot} loading="lazy" decoding="async" src={logo} alt="" />
                         <div className={style.grid_auto}>
                             
                             <div className={style.featureCard}>
@@ -213,45 +263,37 @@ const Index = (props) => {
                             
                         </div>
                     </div>
+                    </div>
                 </div>
 
                 <div className={style.price}>
+                    <SectionBubbles />
                     <div className={style.contentWrap}>
                         <div className={style.titleWrap}>
                             <div className={style.title_en}>Price</div>
                             <div className={style.title_jp}>料金例</div>
                         </div>
+                        <div className={style.priceBase}><span>基本料金（共通）</span><strong>¥2,980</strong></div>
+
                         <div className={style.price_title}>外壁洗浄</div>
-                        <div className={style.grid_2}>
-                            <div className={style.price_1}><p>基本料金</p><p className={style.price_number}>¥2,980</p></div>
-                            <div className={style.price_plus}><p><FontAwesomeIcon icon={faPlus} size="2x"/></p></div>
-                            <div className={style.price_2}><p>外壁洗浄（足場なし）</p><p className={style.price_number}>¥850〜/㎡</p></div>
-                            
-                        </div>
-                        <div className={style.price_ex}>
-                            <div><p>例 1：50㎡の外壁1面クリーニングの場合（45,480円+税）</p></div>
-                            <div><p>例 2：120㎡の外壁4面クリーニングの場合（104,980円+税）</p></div>
-                        </div>
+                        <dl className={style.priceList}>
+                            <div><dt>外壁洗浄（足場なし）</dt><dd>¥850〜/㎡</dd></div>
+                        </dl>
+                        <ul className={style.priceEx}>
+                            <li>例 1：50㎡の外壁1面クリーニングの場合<span>（45,480円+税）</span></li>
+                            <li>例 2：120㎡の外壁4面クリーニングの場合<span>（104,980円+税）</span></li>
+                        </ul>
+
                         <div className={style.price_title}>エクステリア洗浄</div>
-                        <div className={style.grid_2}>
-                            
-                            <div className={style.price_1}><p>基本料金</p><p>¥2,980</p></div>
-                            <div className={`${style.price_plus} ${style.price_plus_2}`}><p><FontAwesomeIcon icon={faPlus} size="2x"/></p></div>
-                            <div className={style.price_3}>
-                                <div>バルコニー床<span>¥400〜/㎡</span></div>
-                                <div>玄関アプローチ<span>¥500〜/㎡</span></div>
-                                <div>駐車場<span>¥500〜/㎡</span></div>
-                                <div>塀<span>¥500〜/㎡</span></div>
-                                <div>玄関タイル<span>¥600〜/㎡</span></div>
-                                <div>カーポート<span>¥1,000〜/㎡</span></div>
-                                <div>ソーラーパネル<span>¥1,000〜/㎡</span></div>
-                                <div>その他部分洗浄<span>応相談</span></div>
-                            </div>
-                        </div>
-                        <div className={style.price_ex}>
-                            <div><p>例 1：駐車場車3台分45㎡の場合（25,480円+税）</p></div>
-                            <div><p>例 2：バルコニー・ベランダ 16㎡の場合（9,380円+税）</p></div>
-                        </div>
+                        <dl className={`${style.priceList} ${style.priceListCols}`}>
+                            {exteriorPrices.map(([name, price]) => (
+                                <div key={name}><dt>{name}</dt><dd>{price}</dd></div>
+                            ))}
+                        </dl>
+                        <ul className={style.priceEx}>
+                            <li>例 1：駐車場車3台分45㎡の場合<span>（25,480円+税）</span></li>
+                            <li>例 2：バルコニー・ベランダ 16㎡の場合<span>（9,380円+税）</span></li>
+                        </ul>
                     </div>
                 </div>
 
@@ -262,30 +304,20 @@ const Index = (props) => {
                             <div className={style.title_jp}>施工事例</div>
                         </div>
                         <div className={style.bfSlide}>
-                            <Swiper
-                                // initialSlide={1}
-                                loop={true}
-                                centeredSlides={true}
-                                centerInsufficientSlides={true}
-                                modules={[Autoplay,Navigation, Thumbs]}
-                                // navigation={{ clickable: true }}
-                                slidesPerView={1.3}
-                                spaceBetween={10}
-                                autoplay={{
-                                    delay: 2500,
-                                    disableOnInteraction: false,
-                                }}
-                            >
-                                <SwiperSlide><StaticImage src="../images/wash/bf1.jpg" alt="外壁の汚れを落とした施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf2.jpg" alt="玄関まわりの外壁の施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf3.jpg" alt="窓の庇の汚れを落とした施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf1.jpg" alt="外壁の汚れを落とした施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf2.jpg" alt="玄関まわりの外壁の施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
-                                <SwiperSlide><StaticImage src="../images/wash/bf3.jpg" alt="窓の庇の汚れを落とした施工前後" placeholder="blurred" quality ={90} /></SwiperSlide>
-                            </Swiper>
+                            <CaseSlider>
+                                <StaticImage src="../images/wash/bf1.jpg" alt="外壁の汚れを落とした施工前後" placeholder="blurred" quality={90} />
+                                <StaticImage src="../images/wash/bf2.jpg" alt="玄関まわりの外壁の施工前後" placeholder="blurred" quality={90} />
+                                <StaticImage src="../images/wash/bf3.jpg" alt="窓の庇の汚れを落とした施工前後" placeholder="blurred" quality={90} />
+                            </CaseSlider>
 
                         </div>
-                        <div className={`${style.hdr_btn} ${style.btn_phone}`}><a href="https://www.instagram.com/gaiheki.eight8/?igsh=MWhrZm00aDNzaWN2NQ%3D%3D#" target="_blank"><FontAwesomeIcon icon={faInstagram} size="1x"/><span> 最新の施工事例はInstagramで</span></a></div>
+                        <div className={style.instaButtonWrap}>
+                            <a className={style.instaButton} href="https://www.instagram.com/eight.company8?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">
+                                <FontAwesomeIcon icon={faInstagram} />
+                                <span>最新の施工事例はInstagramで</span>
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -295,77 +327,43 @@ const Index = (props) => {
                             <div className={style.title_en}>FLOW</div>
                             <div className={style.title_jp}>施工の流れ</div>
                         </div>
-                        <div className={style.flowTimeline}>
-                            {flowSteps.map((item, index) => (
-                                <React.Fragment key={index}>
-                                    <div className={style.flowCard}>
-                                        <div className={style.flowCardInner}>
-                                            <div className={style.flowIconZone}>
-                                                <div className={style.flowIconWrapper}>
-                                                    <img loading="lazy" decoding="async" src={item.icon} alt={`${item.title}のアイコン`} />
-                                                </div>
-                                            </div>
-                                            <div className={style.flowTextZone}>
-                                                <h3 className={style.flowStepHeader}>
-                                                    <span className={style.flowStepNum}>{item.step}</span>
-                                                    <span className={style.flowStepTitle}>{item.title}</span>
-                                                </h3>
-                                                <p className={style.flowStepDesc}>{item.desc}</p>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                    {index < flowSteps.length - 1 && (
-                                        <div className={style.flowArrowZone}>
-                                            <FontAwesomeIcon icon={faChevronDown} className={style.flowArrowIcon} />
-                                        </div>
-                                    )}
-                                </React.Fragment>
-                            ))}
-                        </div>
+                        <FlowSteps steps={flowSteps} />
                     </div>
                 </section>
 
-                <section className={style.cv}>
-                    <div className={style.contentWrap}>
-                        <div className={style.title_en}>FREE</div>
-                        <div className={style.gridArea}>                    
-                            <div className={style.grid_img}>
-                                <img loading="lazy" decoding="async" src={free} alt="無料" />
+                {/* 他ページのお問い合わせエリアと同じ形 */}
+                <div className={`${common.footerWrapper} ${style.freeCvWrap}`}>
+                <section className={`${common.contactSection} ${style.freeCv}`} style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${photoAfter})` }}>
+                    <div className={common.contactInner}>
+                        <p className={common.contactSub}>FREE</p>
+                        <h2 className={common.contactTitle}>まずはお試し！<br />無料の外壁洗浄テスト実施中！</h2>
+                        <p className={common.contactDesc}><span>「どれくらいキレイになるの？」というお客様の声にお応えして、</span><span>無料の外壁洗浄テスト<span>（約１㎡・１５分程）</span>を実施中です。</span><span>安心してご検討いただける<span>「キレイ体験」、</span></span><span>ぜひお試しください！</span></p>
+                        <div className={common.contactBox}>
+                            <div className={common.contactPhoneZone}>
+                                <img className={style.freeSample} loading="lazy" decoding="async" src={freeSample} alt="洗浄した部分だけ白くきれいになった外壁の比較" />
                             </div>
-                            <div className={style.grid_txt}>
-                                <div className={style.titleWrap}>
-                                    <div className={style.title_jp}>まずはお試し！<br/><span>無料の外壁洗浄テスト実施中！</span></div>
-                                    
+
+                            <div className={common.contactMailZone}>
+                                <div className={style.freePhone}>
+                                    <a href="tel:0551-30-9062" className={common.phoneLink}>
+                                        <FontAwesomeIcon icon={faPhone} className={common.phoneIcon} />
+                                        <span className={common.phoneNumber}>0551-30-9062</span>
+                                    </a>
+                                    <p className={common.businessHours}>受付時間: 08:30-17:30</p>
                                 </div>
-                                <p>「どれくらいキレイになるの？」というお客様の声にお応えして、無料の外壁洗浄テスト（約１㎡・１５分程）を実施中です。安心してご検討いただける「キレイ体験」、ぜひお試しください！</p>
-                                <div className={style.contactBox}>
-                                    <div className={style.contactPhoneZone}>
-                                        <a href="tel:0551-30-9062" className={style.phoneLink}>
-                                            <FontAwesomeIcon icon={faPhone} className={style.phoneIcon} />
-                                            <span className={style.phoneNumber}>0551-30-9062</span>
-                                        </a>
-                                        <p className={style.businessHours}>受付時間: 08:30-17:30</p>
-                                    </div>
-        
-                                    <div className={style.contactMailZone}>
-                                        <Link to="/contact/" className={style.mailButton}>
-                                            <FontAwesomeIcon icon={faEnvelope} className={style.mailIcon} />
-                                            <span>お問い合わせ</span>
-                                        </Link>
-                                        <Link to="https://lin.ee/hcoA4qn" target="_blank" className={`${style.drawerSnsBtn} ${style.snsLine}`}>
-                                            <FontAwesomeIcon icon={faLine} />
-                                            <span>LINE</span>
-                                        </Link>
-                                    </div>
-                                </div>
+                                <Link to="/contact/" className={common.mailButton}>
+                                    <FontAwesomeIcon icon={faEnvelope} className={common.mailIcon} />
+                                    <span>お問い合わせ</span>
+                                </Link>
+                                <Link to="https://lin.ee/hcoA4qn" target="_blank" className={`${common.drawerSnsBtn} ${common.snsLine}`}>
+                                    <FontAwesomeIcon icon={faLine} />
+                                    <span>LINE</span>
+                                </Link>
                             </div>
                         </div>
                     </div>
                 </section>
-
-                
+                </div>
 
                 <section className={style.faqSection}>
                     <div className={style.inner_faq}>

@@ -1,0 +1,126 @@
+@import './variables.scss';
+
+.wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid transparent;
+    border-radius: $radius;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    text-align: left;
+    cursor: pointer;
+
+    &[aria-expanded="true"] { border-color: #1a2574; }
+    &:focus-visible { outline: 3px solid $active-color; }
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+}
+
+.heading {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    line-height: 1.5;
+    color: #1a2574;
+    font-weight: 700;
+}
+.num {
+    font-family: $enFont;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+}
+.title { font-size: 16px; }
+
+// 開く向きの矢印。PCは右、スマホは下
+.mark {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #1a2574;
+    border-right: 2px solid #1a2574;
+    transform: rotate(135deg);
+    transition: transform 0.2s;
+}
+.button[aria-expanded="true"] .mark { transform: rotate(-45deg); }
+
+.panel {
+    padding: 20px;
+    border-radius: $radius;
+    background: #f4f4f4;
+
+    &[hidden] { display: none; }
+
+    p {
+        margin: 16px 0 0;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #555;
+    }
+}
+
+// 写真は枠いっぱいに(切り取って収める)。合成画像だけは切らずに全体を見せる
+.photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: $radius;
+}
+.contain {
+    object-fit: contain;
+    background: #eef6fb;
+}
+
+.dummy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    border-radius: $radius;
+    background: #d9d9d9;
+    color: #777;
+    font-size: 14px;
+}
+
+@media (max-width: $break-s) {
+    // 開いた詳細は押したステップのすぐ下に付ける
+    .panel { margin-top: -8px; }
+}
+
+@media (min-width: #{$break-s + 1px}) {
+    .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 420px);
+        justify-content: center;
+        align-content: start;
+        column-gap: 40px;
+    }
+    .opened {
+        grid-template-columns: 340px minmax(0, 1fr);
+    }
+    .button {
+        grid-column: 1;
+        grid-row: var(--row);
+    }
+    .mark { transform: rotate(45deg); }
+    .button[aria-expanded="true"] .mark { transform: rotate(45deg); }
+    .panel {
+        grid-column: 2;
+        grid-row: 1 / span 4;
+        align-self: start;
+    }
+}

@@ -15,9 +15,9 @@
 <path d="M39.6523 104.717L120.382 61.905" stroke="#010E15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M39.6523 19.7886L120.382 62.5836" stroke="#010E15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M39.6523 62.5836L120.382 19.7886" stroke="#010E15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M34.375 67.2175C52.0481 67.2175 66.375 52.8906 66.375 35.2175C66.375 17.5444 52.0481 3.21753 34.375 3.21753C16.7019 3.21753 2.375 17.5444 2.375 35.2175C2.375 52.8906 16.7019 67.2175 34.375 67.2175Z" fill="white" stroke="#FE0000" stroke-width="2.83" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M23.375 23.2175L46.375 46.2175" stroke="#FE0000" stroke-width="4.83" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M46.375 23.2175L23.375 46.2175" stroke="#FE0000" stroke-width="4.83" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.375 67.2175C52.0481 67.2175 66.375 52.8906 66.375 35.2175C66.375 17.5444 52.0481 3.21753 34.375 3.21753C16.7019 3.21753 2.375 17.5444 2.375 35.2175C2.375 52.8906 16.7019 67.2175 34.375 67.2175Z" fill="white" stroke="#EC6643" stroke-width="2.83" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.375 23.2175L46.375 46.2175" stroke="#EC6643" stroke-width="4.83" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.375 23.2175L23.375 46.2175" stroke="#EC6643" stroke-width="4.83" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <defs>
 <clipPath id="clip0_700_141">

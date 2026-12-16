@@ -254,7 +254,7 @@ $hero-left: #{"max(0px, 100% - 1440px)"}; // 画像の左端
             height: 100%;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 14px;
         }
         }
 
@@ -263,7 +263,7 @@ $hero-left: #{"max(0px, 100% - 1440px)"}; // 画像の左端
             width: auto;
             display: block;
             box-sizing: border-box; // paddingを含めてheight: 100%に収める
-            padding: 14px 0;
+            padding: 20px 0;
             @media(max-width: $break-m){ padding: 8px 0; }
         }
 
@@ -272,7 +272,7 @@ $hero-left: #{"max(0px, 100% - 1440px)"}; // 画像の左端
             width: auto;
             display: block;
             box-sizing: border-box;
-            padding: 20px 0;
+            padding: 22px 0;
             @media(max-width: $break-m){ padding: 12px 0; }
         }
             
@@ -446,8 +446,8 @@ $hero-left: #{"max(0px, 100% - 1440px)"}; // 画像の左端
         margin-top: 4rem;
     }
     .logo img {
-        width: 90%;
-        max-width: 300px;
+        width: 80%;
+        max-width: 260px;
     }
 
     // SNSボタン群
@@ -1299,4 +1299,20 @@ form div{
     font-size: rem(24);
     font-weight: 600;
     line-height: 1.5;
+}
+
+// 外壁洗浄専門店エイトだけ、そのページと同じ朱色
+// 白いヘッダーでは小さい文字が読めるように少し濃くする
+.headerWrapper .navLink.navWash {
+    color: #C4472A;
+
+    &:hover { font-weight: 700; }
+    &::after { background: #C4472A; }
+}
+
+// スマホではフッターのロゴを小さく
+.footerWrapper .footerBottom .logo img {
+    @media (max-width: 768px) {
+        width: 150px;
+    }
 }
