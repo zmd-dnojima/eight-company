@@ -96,19 +96,23 @@ module.exports = {
         ],
       },
     },
-    {
-      resolve: `gatsby-plugin-google-gtag`,
-      options: {
-        trackingIds: [
-          `G-DWCEZEFEL0`,
-        ],
-        pluginConfig: {
-          head: true,
-          // Setting this parameter is also optional
-          respectDNT: true,
-        },
-      },
-    },
+    // GA4は本番(Netlifyの CONTEXT が production)のビルドだけで有効にする。
+    // テスト環境(branch-deploy / deploy-preview)の訪問を記録しないため。
+    ...(process.env.CONTEXT === "production"
+      ? [
+          {
+            resolve: `gatsby-plugin-google-gtag`,
+            options: {
+              trackingIds: [`G-DWCEZEFEL0`],
+              pluginConfig: {
+                head: true,
+                // Setting this parameter is also optional
+                respectDNT: true,
+              },
+            },
+          },
+        ]
+      : []),
 
     // this (optional) plugin enables Progressive Web App + Offline functionality
     // To learn more, visit: https://gatsby.dev/offline
