@@ -96,24 +96,20 @@ module.exports = {
         ],
       },
     },
-    // {
-    //   resolve: `gatsby-plugin-google-gtag`,
-    //   options: {
-    //     trackingIds: [
-    //       `G-DQ7WR0RM2S`,
-    //     ],
-    //     gtagConfig: {
-    //       anonymize_ip: true,
-    //       cookie_expires: 0,
-    //     },
-    //     pluginConfig: {
-    //       head: true,
-    //       // Setting this parameter is also optional
-    //       respectDNT: true,
-    //     },
-    //   },
-    // }
-    
+    {
+      resolve: `gatsby-plugin-google-gtag`,
+      options: {
+        trackingIds: [
+          `G-DWCEZEFEL0`,
+        ],
+        pluginConfig: {
+          head: true,
+          // Setting this parameter is also optional
+          respectDNT: true,
+        },
+      },
+    },
+
     // this (optional) plugin enables Progressive Web App + Offline functionality
     // To learn more, visit: https://gatsby.dev/offline
     // `gatsby-plugin-offline`,
