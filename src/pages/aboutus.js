@@ -86,7 +86,7 @@ const AboutUs = (props) => {
                     <div className={style.featureCard}>
                     <p className={style.featureStars}>★★★★★</p>
                     <h3 className={style.featureTitle}>施工実績</h3>
-                    <p className={style.featureText}>職人歴14年累計200件以上工事実績。『世代を超えて家族の笑顔が続く住まいに』をモットーに、豊富な知識と高品質でリピート多数。</p>
+                    <p className={style.featureText}>職人歴15年累計200件以上工事実績。『世代を超えて家族の笑顔が続く住まいに』をモットーに、豊富な知識と高品質でリピート多数。</p>
                     </div>
 
                     <div className={style.featureCard}>

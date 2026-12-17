@@ -15,7 +15,7 @@ import catchText from "../images/recruit/recruit_txt.webp"
 
 const merits = [
     {
-        title: <>職人歴<em>14</em>年の社長から<br /><u>すべての技術</u>を学べる</>,
+        title: <>職人歴<em>15</em>年の社長から<br /><u>すべての技術</u>を学べる</>,
         text: <><strong>土工、左官、組立、さらには高度な石張り技術</strong>まで、外構に関するすべての工程を社長のすぐ隣でイチから学べます。多能工としてのスキルが身につくため、どこに行っても通用する市場価値の高い職人になれます。</>,
     },
     {
