@@ -23,6 +23,7 @@ const FOOTER_LINKS = [
     { label: "外壁洗浄専門店エイト", to: "/wallwash" },
     { label: "採用情報", to: "/recruit" },
     { label: "お問い合わせ", to: "/contact" },
+    { label: "プライバシーポリシー", to: "/privacy" },
 ];
 
 const Footer = ({ isShortMode }) => {

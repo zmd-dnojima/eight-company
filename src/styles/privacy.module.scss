@@ -1,0 +1,35 @@
+@import './variables.scss';
+@import './all.scss';
+@import './common.module.scss';
+
+.privacy {
+    max-width: 860px;
+    margin: 0 auto;
+    line-height: 2;
+
+    .lead {
+        margin-bottom: 3rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        margin: 3rem 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid $base-color;
+    }
+
+    ul {
+        margin: 0.5rem 0 0 1.5rem;
+        list-style: disc;
+    }
+
+    .contact {
+        margin-top: 0.5rem;
+    }
+
+    .date {
+        margin-top: 3rem;
+        text-align: right;
+    }
+}
